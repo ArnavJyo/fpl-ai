@@ -6,15 +6,18 @@ import pandas as pd
 
 from src.features.build_rolling import build_rolling_features
 from src.features.context import KEY, build_fixture_features
+from src.features.priors import PRIOR_COLUMNS
 
 POSITIONS = ["GKP", "DEF", "MID", "FWD"]
 STATUSES = ["a", "d", "i", "s", "u"]
 SNAPSHOT_COLUMNS = [
     "price_tenths_snapshot", "form_snapshot", "ownership_percent_snapshot", "availability_pct",
     "is_penalty_taker", "is_corner_taker", "is_freekick_taker",
-    *[f"position_{position}" for position in POSITIONS],
     *[f"status_{status}" for status in STATUSES],
 ]
+# FPL fixes a player's position for the whole season, so today's value is
+# valid for every earlier gameweek; price, status and duties are not.
+STATIC_COLUMNS = [f"position_{position}" for position in POSITIONS]
 MARKET_COLUMNS = [
     "price_tenths_prior", "ownership_rank_prior", "ownership_rank_change_prior",
     "transfers_in_rate_prior", "transfers_out_rate_prior", "transfer_net_rate_prior",
@@ -36,10 +39,19 @@ def player_snapshot(players: pd.DataFrame, gameweek: int) -> pd.DataFrame:
         result[destination] = players[source].astype(float)
     for column in ["is_penalty_taker", "is_corner_taker", "is_freekick_taker"]:
         result[column] = players[column].fillna(False).astype(float)
-    for position in POSITIONS:
-        result[f"position_{position}"] = (players.position == position).astype(float)
     for status in STATUSES:
         result[f"status_{status}"] = (players.status == status).astype(float)
+    return result
+
+
+def build_static_features(players: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
+    """One-hot position per row; players missing from the table stay unknown."""
+    if not players.position.isin(POSITIONS).all():
+        raise ValueError("Unknown player position.")
+    position = rows.element_id.map(players.set_index("element_id").position)
+    result = pd.DataFrame(index=rows.index)
+    for name in POSITIONS:
+        result[f"position_{name}"] = (position == name).astype(float).where(position.notna())
     return result
 
 
@@ -78,8 +90,16 @@ def assemble_features(
     stats: list[str],
     target: str,
     prediction_gameweek: int | None,
+    priors: pd.DataFrame | None = None,
+    per90_stats: list[str] | None = None,
+    season_to_date: bool = False,
+    team_form: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
-    """Reuse the same past-only builders for labelled and unlabelled rows."""
+    """Reuse the same past-only builders for labelled and unlabelled rows.
+
+    priors holds one row per player of last season's totals; like position it
+    predates gameweek 1, so it is attached to every row.
+    """
     if prediction_gameweek is not None and not history.empty and prediction_gameweek <= history.gameweek.max():
         raise ValueError("Prediction gameweek must be later than all historical outcomes.")
     if players.element_id.duplicated().any():
@@ -96,16 +116,22 @@ def assemble_features(
             "element_id": players.element_id.to_numpy(), "gameweek": prediction_gameweek,
             "own_team_id": players.team_id.to_numpy(),
         })
-        for stat in dict.fromkeys([target, *rolling_stats]):
+        for stat in dict.fromkeys([target, *rolling_stats, *(per90_stats or [])]):
             forecast[stat] = 0
     combined = pd.concat([history, forecast], ignore_index=True) if not forecast.empty else history.copy()
     combined["element_id"] = combined.element_id.astype("int64")
     combined["gameweek"] = combined.gameweek.astype("int64")
-    rolling = build_rolling_features(combined, windows, rolling_stats, target)
+    rolling = build_rolling_features(
+        combined, windows, rolling_stats, target, per90_stats=per90_stats or (), season_to_date=season_to_date,
+    )
     rows = rolling[KEY].merge(combined[[*KEY, "own_team_id"]], on=KEY, validate="one_to_one")
-    context = build_fixture_features(rows, fixtures, team_results, windows)
+    context = build_fixture_features(rows, fixtures, team_results, windows, season_to_date=season_to_date, team_form=team_form)
     market = build_market_features(history, rows)
-    features = pd.concat([rolling, context, market], axis=1)
+    features = pd.concat([rolling, context, market, build_static_features(players, rows)], axis=1)
+    if priors is not None:
+        if priors.element_id.duplicated().any():
+            raise ValueError("Prior-season rows must be unique per player.")
+        features = features.merge(priors[["element_id", *PRIOR_COLUMNS]], on="element_id", how="left", validate="many_to_one")
     if snapshots.duplicated(KEY).any():
         raise ValueError("Snapshots must have unique player/gameweek keys.")
     features = features.merge(snapshots[[*KEY, *SNAPSHOT_COLUMNS]], on=KEY, how="left", validate="one_to_one")

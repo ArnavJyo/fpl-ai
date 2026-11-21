@@ -18,7 +18,8 @@ import torch
 
 from src.common import PROJECT_ROOT, load_config
 from src.models.baseline import baseline_predictions, evaluate_baseline, regression_metrics, run_baseline
-from src.models.data import FeatureDataset, load_feature_dataset, prepare_folds, validate_dataset
+from src.models.data import FeatureDataset, load_feature_dataset, prepare_backtest, prepare_folds, validate_dataset
+from src.features.preparation import FeaturePreprocessor
 from src.models.network import PointsMLP, predict_array
 from src.models.predict import load_checkpoint, run_prediction
 from src.models.train import ModelNotReadyError, fit_model, run_training, training_options
@@ -45,7 +46,49 @@ def example_dataset(weeks: int = 14) -> FeatureDataset:
     })
 
 
+def example_past() -> pd.DataFrame:
+    """Rows from an earlier season; player IDs and gameweeks overlap the current one."""
+    return pd.DataFrame([
+        {"season": "2025-26", "element_id": player, "gameweek": week, "total_points": 50 + week,
+         "recent_minutes": 500.0, "total_points_mean_last_5": 50.0, "availability_pct": np.nan}
+        for week in [1, 2, 38] for player in [11, 99]
+    ])
+
+
 class ModelDataTests(unittest.TestCase):
+    def test_past_seasons_extend_training_but_never_validation(self) -> None:
+        dataset = example_dataset()
+        alone = prepare_folds(dataset, 6, 4)[0]
+        dataset.past = example_past()
+        fold = prepare_folds(dataset, 6, 4)[0]
+        self.assertEqual(len(fold.x_train), len(alone.x_train) + 6)
+        np.testing.assert_array_equal(fold.y_train[:6], dataset.past.total_points.to_numpy(dtype=np.float32))
+        np.testing.assert_array_equal(fold.y_train[6:], alone.y_train)
+        self.assertGreater(fold.processor.means["recent_minutes"], alone.processor.means["recent_minutes"])
+        # Scored rows and the baseline's reference rows stay current-season only.
+        pd.testing.assert_frame_equal(fold.train, alone.train)
+        pd.testing.assert_frame_equal(fold.validation, alone.validation)
+        np.testing.assert_array_equal(fold.y_validation, alone.y_validation)
+        backtest = prepare_backtest(dataset, [1, 2, 3], [4], [5])
+        self.assertEqual(len(backtest.x_train), 6 + 6)
+        self.assertEqual(len(backtest.x_test), 2)
+
+    def test_invalid_past_seasons_are_rejected(self) -> None:
+        for error in ["column", "target", "infinite", "season"]:
+            with self.subTest(error=error):
+                dataset = example_dataset()
+                dataset.past = example_past()
+                if error == "column":
+                    dataset.past = dataset.past.drop(columns="recent_minutes")
+                elif error == "target":
+                    dataset.past.loc[0, "total_points"] = np.nan
+                elif error == "infinite":
+                    dataset.past.loc[0, "recent_minutes"] = np.inf
+                else:
+                    dataset.past = pd.concat([dataset.past, dataset.past.iloc[:1]], ignore_index=True)
+                with self.assertRaises(ValueError):
+                    validate_dataset(dataset)
+
     def test_complete_folds_keep_whole_weeks_and_use_train_only_schema(self) -> None:
         folds = prepare_folds(example_dataset(), 6, 4)
         self.assertEqual(len(folds), 2)
@@ -274,6 +317,35 @@ class ModelTrainingTests(unittest.TestCase):
             # The final fit may use a snapshot observed after all validation training windows.
             _, processor, _ = load_checkpoint(Path(report["checkpoint"]))
             self.assertIn("availability_pct", processor.columns)
+
+    def test_saved_epoch_is_chosen_by_the_error_the_loss_minimises(self) -> None:
+        dataset = example_dataset()
+        for loss, metric in [("mse", "rmse"), ("huber", "mae")]:
+            with tempfile.TemporaryDirectory() as directory:
+                settings = model_settings(directory)
+                settings["model"]["loss"] = loss
+                with patch("src.models.train.load_feature_dataset", return_value=dataset), redirect_stdout(io.StringIO()):
+                    report = run_training(settings)
+            self.assertEqual(report["selection_metric"], f"validation_{metric}")
+            for fold in report["folds"]:
+                scores = {row["epoch"]: row["validation_metrics"][metric] for row in fold["epoch_history"]}
+                self.assertLessEqual(scores[fold["best_epoch"]], min(scores.values()) + 0.0001)
+
+    def test_final_fit_and_report_include_past_seasons(self) -> None:
+        dataset = example_dataset()
+        dataset.past = example_past()
+        with tempfile.TemporaryDirectory() as directory:
+            settings = model_settings(directory)
+            with patch("src.models.train.load_feature_dataset", return_value=dataset), redirect_stdout(io.StringIO()):
+                report = run_training(settings)
+            self.assertEqual(report["history_rows"], 28)
+            self.assertEqual(report["past_season_rows"], 6)
+            self.assertEqual(report["training_rows"], 34)
+            self.assertEqual(report["folds"][0]["train_rows"], 12)
+            self.assertEqual(report["folds"][0]["past_season_rows"], 6)
+            _, processor, _ = load_checkpoint(Path(report["checkpoint"]))
+            alone = FeaturePreprocessor.fit(dataset.history, dataset.feature_columns)
+            self.assertGreater(processor.means["recent_minutes"], alone.means["recent_minutes"])
 
     def test_early_stopping_does_not_keep_the_last_worse_weights(self) -> None:
         options = training_options(load_config())

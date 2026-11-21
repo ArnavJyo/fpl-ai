@@ -18,7 +18,7 @@ from pathlib import Path
 from src.common import PROJECT_ROOT, load_config
 from src.dashboard.build_dashboard import run_dashboard
 from src.dashboard.tracker import archive_forecast
-from src.data.stages import fetch_bootstrap, make_client, run_bootstrap, run_fixtures, run_gameweek_stats, run_spine
+from src.data.stages import fetch_bootstrap, make_client, run_bootstrap, run_fixtures, run_gameweek_stats, run_past_seasons, run_spine
 from src.features.pipeline import run_features
 from src.models.baseline import run_baseline
 from src.models.predict import run_prediction
@@ -91,6 +91,7 @@ def run_end_to_end(settings: dict | None = None, refresh: bool = False, offline:
                     run_spine(client, bootstrap, workers=workers)
                 finally:
                     client.session.close()
+                run_past_seasons()
             stage("Refresh source tables", ingest)
             stage("Build past-only features", run_features)
         stage("Score baseline on available full folds", lambda: run_baseline(settings))

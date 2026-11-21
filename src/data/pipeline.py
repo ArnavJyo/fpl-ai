@@ -19,13 +19,14 @@ from src.data.stages import (
     run_fixtures,
     run_gameweek_stats,
     run_history,
+    run_past_seasons,
     run_spine,
     run_verification,
 )
 
 STAGE_NAMES = (
     "all", "bootstrap", "fixtures", "season-state", "gameweek-stats",
-    "spine", "history", "verify", "fetch", "features",
+    "spine", "history", "verify", "fetch", "features", "past-seasons",
 )
 
 
@@ -38,6 +39,7 @@ def run_pipeline(refresh: bool = False, workers: int = 12) -> bool:
         run_fixtures(client)
         run_gameweek_stats(client, bootstrap)
         run_spine(client, bootstrap, workers=workers)
+        run_past_seasons()
         run_history()
         print(f"API/cache: {client.stats()}")
         return run_verification()
@@ -51,6 +53,9 @@ def run_one_stage(stage: str, args: argparse.Namespace) -> bool:
         from src.features.pipeline import run_features
 
         run_features()
+        return True
+    if stage == "past-seasons":
+        run_past_seasons()
         return True
     if stage == "history":
         run_history()

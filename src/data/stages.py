@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 import pandas as pd
+import requests
 
 from src.common import load_config, path_for, read_table, write_table
 from src.data.build_history import build_history, content_hash, unmatched_keys
@@ -17,6 +18,7 @@ from src.data.parse_bootstrap import parse_players, parse_teams
 from src.data.parse_event_live import parse_event
 from src.data.parse_fixtures import parse_fixtures
 from src.data.parse_spine import build_spine
+from src.data.past_seasons import fetch_past_season
 from src.data.season_state import season_state
 from src.data.verify_history import verify_history
 
@@ -82,6 +84,28 @@ def run_spine(client: FplClient, bootstrap: Bootstrap, workers: int = 12) -> Non
 
     write_table(spine, "spine_file")
     print(f"Summary entries with missing fixtures: {spine.attrs.get('skipped', 0)}")
+
+
+def run_past_seasons() -> None:
+    """Cache finished seasons from the public archive for extra training rows.
+
+    The archive is a convenience, not a dependency: if it cannot be reached,
+    features are built from whichever seasons are already cached.
+    """
+    archive = load_config().get("past_seasons") or {}
+    seasons = archive.get("seasons") or []
+    if not seasons:
+        return
+    client = FplClient(archive["base_url"], path_for("past_seasons_dir"))
+    try:
+        for season in seasons:
+            try:
+                fetch_past_season(client, season)
+            except requests.RequestException as exc:
+                print(f"WARNING: past season {season} was not downloaded ({exc}).")
+        print(f"Past seasons {seasons}: {client.stats()}")
+    finally:
+        client.session.close()
 
 
 def run_history() -> None:

@@ -83,20 +83,43 @@ def build_team_results(
 
 def build_fixture_features(
     rows: pd.DataFrame, fixtures: pd.DataFrame, results: pd.DataFrame, windows: list[int],
+    season_to_date: bool = False, team_form: bool = False,
 ) -> pd.DataFrame:
-    """Describe target fixtures using only opponent results in earlier weeks."""
+    """Describe target fixtures using only club results from earlier weeks.
+
+    Opponent form says how hard the fixture is. team_form adds the same
+    measures for the player's own club: how much attack and defence it brings.
+    season_to_date adds a window over every earlier gameweek, which is
+    steadier than three matches.
+    """
     schedule = {}
     for match in fixtures.itertuples(index=False):
         if pd.isna(match.gameweek):
             continue
         schedule.setdefault((match.home_team_id, int(match.gameweek)), []).append((match.away_team_id, 1))
         schedule.setdefault((match.away_team_id, int(match.gameweek)), []).append((match.home_team_id, 0))
-    records = []
-    cache = {}
+    labels = {window: f"last_{window}" for window in windows}
+    if season_to_date:
+        labels[None] = "season"
     metrics = ["goals_for", "goals_against", "xg_for", "xg_against"]
+    by_team = {team: group for team, group in results.groupby("team_id")}
+    cache = {}
+
+    def form(team: int, gameweek: int, window: int | None) -> dict:
+        key = (team, gameweek, window)
+        if key not in cache:
+            previous = by_team.get(team, results.iloc[:0])
+            previous = previous[previous.gameweek < gameweek]
+            if window is not None:
+                previous = previous[previous.gameweek >= gameweek - window]
+            cache[key] = {**previous[metrics].mean().to_dict(), "matches": len(previous)}
+        return cache[key]
+
+    records = []
     for row in rows.itertuples(index=False):
         known_team = pd.notna(row.own_team_id)
-        matches = schedule.get((int(row.own_team_id), int(row.gameweek)), []) if known_team else []
+        gameweek = int(row.gameweek)
+        matches = schedule.get((int(row.own_team_id), gameweek), []) if known_team else []
         record = {
             "fixture_context_known": int(known_team),
             "fixture_count": len(matches) if known_team else float("nan"),
@@ -105,27 +128,19 @@ def build_fixture_features(
             "is_blank": int(not matches) if known_team else float("nan"),
             "is_double": int(len(matches) > 1) if known_team else float("nan"),
         }
-        for window in windows:
-            opponents = []
-            for opponent, _ in matches:
-                cache_key = (opponent, int(row.gameweek), window)
-                if cache_key not in cache:
-                    previous = results[
-                        (results.team_id == opponent)
-                        & (results.gameweek >= row.gameweek - window)
-                        & (results.gameweek < row.gameweek)
-                    ]
-                    cache[cache_key] = {
-                        **previous[metrics].mean().to_dict(), "matches": len(previous),
-                    }
-                opponents.append(cache[cache_key])
+        for window, label in labels.items():
+            opponents = [form(opponent, gameweek, window) for opponent, _ in matches]
             for metric in metrics:
                 values = [opponent[metric] for opponent in opponents]
-                record[f"opponent_{metric}_mean_last_{window}"] = (
-                    sum(values) / len(values) if values else float("nan")
-                )
-            record[f"opponent_history_matches_last_{window}"] = (
+                record[f"opponent_{metric}_mean_{label}"] = sum(values) / len(values) if values else float("nan")
+            record[f"opponent_history_matches_{label}"] = (
                 sum(opponent["matches"] for opponent in opponents) if known_team else float("nan")
             )
+            if not team_form:
+                continue
+            own = form(int(row.own_team_id), gameweek, window) if known_team else None
+            for metric in metrics:
+                record[f"team_{metric}_mean_{label}"] = own[metric] if own else float("nan")
+            record[f"team_history_matches_{label}"] = own["matches"] if own else float("nan")
         records.append(record)
     return pd.DataFrame(records, index=rows.index)

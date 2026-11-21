@@ -12,9 +12,12 @@ from src.common import ensure_parent, load_config, path_for, read_table, write_t
 from src.data.season_state import season_state
 from src.data.parse_bootstrap import parse_players
 from src.data.parse_fixtures import parse_fixtures
+from src.data.past_seasons import read_past_season
 from src.features.build_features import KEY, SNAPSHOT_COLUMNS, assemble_features, player_snapshot
 from src.features.context import build_feature_history, build_team_results
+from src.features.past import build_past_features
 from src.features.preparation import FeaturePreprocessor, walk_forward_splits
+from src.features.priors import build_prior_season
 
 
 def read_fixture_stats(raw_dir: Path) -> pd.DataFrame:
@@ -30,13 +33,22 @@ def read_fixture_stats(raw_dir: Path) -> pd.DataFrame:
     return pd.DataFrame(records, columns=["element_id", "fixture_id", "expected_goals"])
 
 
+def read_prior_season(raw_dir: Path) -> pd.DataFrame:
+    """Read last season's totals from cached summaries, without fetching."""
+    return build_prior_season({
+        int(path.stem.removeprefix("element_summary_")): json.loads(path.read_text())
+        for path in sorted(raw_dir.glob("element_summary_*.json"))
+    })
+
+
 def load_snapshots(bootstrap: dict) -> pd.DataFrame:
     """Reject snapshots collected after a target deadline or from other seasons."""
     path = path_for("player_snapshots_file")
     columns = [*KEY, *SNAPSHOT_COLUMNS, "observed_at", "season_id"]
     if not path.exists():
         return pd.DataFrame(columns=columns)
-    snapshots = pd.read_parquet(path)
+    # Older archives carry columns that have since moved out of the snapshot.
+    snapshots = pd.read_parquet(path).reindex(columns=columns)
     season_id = bootstrap["events"][0]["deadline_time"]
     snapshots = snapshots.loc[snapshots.season_id == season_id].copy()
     deadlines = {event["id"]: pd.Timestamp(event["deadline_time"]) for event in bootstrap["events"]}
@@ -100,10 +112,27 @@ def run_features() -> dict:
         current["season_id"] = bootstrap["events"][0]["deadline_time"]
         previous = snapshots.loc[snapshots.gameweek != next_week]
         snapshots = pd.concat([previous, current], ignore_index=True) if not previous.empty else current
+    optional = {"per90_stats": options.get("per90_stats", []), "season_to_date": options.get("season_to_date", False),
+                "team_form": options.get("team_form", False)}
     features, prediction, columns = assemble_features(
         historical, players, fixtures, results, snapshots, options["rolling_windows"],
         options["rolling_stats"], target, next_week,
+        priors=read_prior_season(raw_dir) if options.get("prior_season", False) else None, **optional,
     )
+    past_frames, past_seasons = [], []
+    for name in (settings.get("past_seasons") or {}).get("seasons") or []:
+        season = read_past_season(path_for("past_seasons_dir"), name)
+        frame = None if season is None else build_past_features(
+            name, season, options["rolling_windows"], options["rolling_stats"], target,
+            before=pd.Timestamp(bootstrap["events"][0]["deadline_time"]), **optional,
+        )
+        if frame is None:
+            reason = "is not downloaded" if season is None else "lacks a configured statistic"
+            print(f"Past season {name} {reason}; training continues without it.")
+            continue
+        # Inputs with no past-season source (last season's priors) stay unknown.
+        past_frames.append(frame.reindex(columns=["season", *features.columns]))
+        past_seasons.append({"season": name, "rows": len(frame)})
     processor = FeaturePreprocessor.fit(features, columns)
     folds = walk_forward_splits(
         features, settings["model"]["min_gameweeks_for_training"], settings["model"]["validation_window_gws"],
@@ -125,6 +154,8 @@ def run_features() -> dict:
     write_table(matrix(features, processor, target), "training_matrix_file")
     write_table(matrix(prediction, processor, None), "prediction_matrix_file")
     write_table(snapshots, "player_snapshots_file")
+    if past_frames:
+        write_table(pd.concat(past_frames, ignore_index=True), "past_features_file")
     prices = historical.loc[historical.price_tenths.notna(), [*KEY, "price_tenths"]].copy()
     prices["source"] = "historical_fixture"
     if next_week is not None:
@@ -140,6 +171,7 @@ def run_features() -> dict:
         "season_id": bootstrap["events"][0]["deadline_time"],
         "target": target, "prediction_gameweek": next_week,
         "finished_gameweeks": finished, "history_rows": len(features), "prediction_rows": len(prediction),
+        "past_seasons": past_seasons,
         "feature_columns": columns, "active_feature_columns": processor.columns,
         "excluded_unobserved_columns": processor.excluded_columns,
         "baseline_feature_column": f"{target}_mean_last_{max(options['rolling_windows'])}",

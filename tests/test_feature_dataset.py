@@ -17,9 +17,10 @@ import requests
 from pandas.testing import assert_frame_equal
 
 from src.common import PROJECT_ROOT, load_config
-from src.features.build_features import SNAPSHOT_COLUMNS, assemble_features, build_market_features, player_snapshot
+from src.features.build_features import SNAPSHOT_COLUMNS, STATIC_COLUMNS, assemble_features, build_market_features, player_snapshot
 from src.features.context import build_feature_history, build_fixture_features, build_team_results
 from src.features.pipeline import load_snapshots, read_fixture_stats, run_features
+from src.features.priors import PRIOR_COLUMNS, build_prior_season
 from src.features.preparation import FeaturePreprocessor, walk_forward_splits
 
 
@@ -95,6 +96,33 @@ class FixtureContextTests(unittest.TestCase):
             build_fixture_features(row, self.fixtures, changed, [3]),
         )
 
+    def test_own_team_form_and_season_window_use_only_earlier_results(self) -> None:
+        results = build_team_results(self.fixtures, self.spine, self.fixture_stats)
+        rows = pd.DataFrame({"element_id": [11, 44, 55], "gameweek": [3, 3, 3], "own_team_id": [1, 4, np.nan]})
+        context = build_fixture_features(rows, self.fixtures, results, [1], season_to_date=True, team_form=True)
+        # Club 1 last played in GW1, outside the one-week window but inside the season.
+        self.assertTrue(pd.isna(context.loc[0, "team_goals_for_mean_last_1"]))
+        self.assertEqual(context.loc[0, "team_history_matches_last_1"], 0)
+        self.assertEqual(context.loc[0, "team_goals_for_mean_season"], 1)
+        self.assertEqual(context.loc[0, "team_xg_against_mean_season"], 1.8)
+        self.assertEqual(context.loc[0, "team_history_matches_season"], 1)
+        # Opponents 2 and 3: last week they conceded 3 and 0; club 2 also conceded 1 in GW1.
+        self.assertEqual(context.loc[0, "opponent_goals_against_mean_last_1"], 1.5)
+        self.assertEqual(context.loc[0, "opponent_goals_against_mean_season"], 1)
+        self.assertEqual(context.loc[0, "opponent_history_matches_season"], 3)
+        self.assertTrue(pd.isna(context.loc[1, "team_goals_for_mean_season"]))
+        self.assertEqual(context.loc[1, "team_history_matches_season"], 0)
+        self.assertTrue(pd.isna(context.loc[2, "team_history_matches_season"]))
+        self.assertNotIn("team_goals_for_mean_season", build_fixture_features(rows, self.fixtures, results, [1], team_form=True).columns)
+        self.assertNotIn("team_goals_for_mean_last_1", build_fixture_features(rows, self.fixtures, results, [1]).columns)
+        earlier = pd.DataFrame({"element_id": [22], "gameweek": [2], "own_team_id": [2]})
+        changed = results.copy()
+        changed.loc[changed.gameweek >= 2, ["goals_for", "goals_against", "xg_for", "xg_against"]] = 999
+        assert_frame_equal(
+            build_fixture_features(earlier, self.fixtures, results, [1], season_to_date=True, team_form=True),
+            build_fixture_features(earlier, self.fixtures, changed, [1], season_to_date=True, team_form=True),
+        )
+
     def test_feature_history_preserves_blanks_and_does_not_sum_double_week_snapshots(self) -> None:
         stats = pd.DataFrame({"element_id": [11, 11, 11], "gameweek": [1, 2, 3], "total_points": [5, 0, 16]})
         double = pd.DataFrame({
@@ -164,6 +192,24 @@ class MarketAndAssemblyTests(unittest.TestCase):
         self.assertTrue(set(SNAPSHOT_COLUMNS).issubset(processor.excluded_columns))
         self.assertTrue(np.isfinite(processor.transform(prediction).to_numpy()).all())
 
+    def test_position_is_a_static_input_on_historical_and_forecast_rows(self) -> None:
+        train, prediction, columns = assemble_features(
+            self.history, self.players, self.fixtures, self.results, player_snapshot(self.players, 3), [3],
+            ["total_points", "minutes"], "total_points", 3,
+        )
+        self.assertEqual(train.loc[train.element_id == 11, "position_FWD"].tolist(), [1, 1])
+        self.assertEqual(train.loc[train.element_id == 33, "position_DEF"].tolist(), [1])
+        self.assertEqual(train.loc[train.element_id == 33, "position_FWD"].tolist(), [0])
+        self.assertEqual(prediction.loc[prediction.element_id == 44, "position_GKP"].tolist(), [1])
+        self.assertNotIn("position_FWD", SNAPSHOT_COLUMNS)
+        self.assertIn("position_FWD", FeaturePreprocessor.fit(train, columns).columns)
+        departed = self.players[self.players.element_id != 33]
+        train, _, _ = assemble_features(
+            self.history, departed, self.fixtures, self.results, player_snapshot(departed, 3), [3],
+            ["total_points", "minutes"], "total_points", 3,
+        )
+        self.assertTrue(train.loc[train.element_id == 33, STATIC_COLUMNS].isna().all().all())
+
     def test_season_end_has_no_prediction_rows(self) -> None:
         empty = pd.DataFrame(columns=["element_id", "gameweek", *SNAPSHOT_COLUMNS])
         train, prediction, _ = assemble_features(
@@ -175,6 +221,62 @@ class MarketAndAssemblyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "later than all historical"):
             assemble_features(self.history, self.players, self.fixtures, self.results, empty,
                               [3], ["total_points"], "total_points", 2)
+
+
+def past_season(name: str, points: int, minutes: int, xgi: str, xgc: str, defcon: int) -> dict:
+    return {"season_name": name, "total_points": points, "minutes": minutes,
+            "expected_goal_involvements": xgi, "expected_goals_conceded": xgc, "defensive_contribution": defcon}
+
+
+class PriorSeasonTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.summaries = {
+            11: {"history_past": [past_season("2024/25", 50, 900, "1.0", "9.0", 20),
+                                  past_season("2025/26", 190, 3420, "19.0", "38.0", 380)]},
+            22: {"history_past": [past_season("2024/25", 150, 3000, "10.0", "30.0", 100)]},
+            33: {"history_past": []},
+            44: {"history_past": [past_season("2025/26", 13, 100, "0.73", "2.08", 8)]},
+        }
+
+    def test_rates_come_from_the_immediately_preceding_season_only(self) -> None:
+        priors = build_prior_season(self.summaries).set_index("element_id")
+        self.assertEqual(priors.columns.tolist(), PRIOR_COLUMNS)
+        regular = priors.loc[11]
+        self.assertEqual(regular.prior_season_known, 1)
+        self.assertEqual(regular.prior_minutes, 3420)
+        self.assertEqual(regular.prior_points_per_gameweek, 5)
+        self.assertEqual(regular.prior_points_per90, 5)
+        self.assertEqual(regular.prior_xgi_per90, 0.5)
+        self.assertEqual(regular.prior_xgc_per90, 1)
+        self.assertEqual(regular.prior_defcon_per90, 10)
+        # A season from two years ago is not evidence about last season.
+        for absent in (22, 33):
+            self.assertEqual(priors.loc[absent].prior_season_known, 0)
+            self.assertEqual(priors.loc[absent].prior_minutes, 0)
+            self.assertTrue(priors.loc[absent, ["prior_points_per90", "prior_xgi_per90"]].isna().all())
+        # A hundred minutes is real playing time but too little for a rate.
+        cameo = priors.loc[44]
+        self.assertEqual(cameo.prior_season_known, 1)
+        self.assertEqual(cameo.prior_minutes, 100)
+        self.assertTrue(pd.isna(cameo.prior_points_per90))
+
+    def test_priors_are_attached_to_every_historical_and_forecast_row(self) -> None:
+        fixtures, spine, players = example_fixtures(), example_spine(), example_players()
+        stats = pd.DataFrame({
+            "element_id": [11, 11, 22, 22, 33], "gameweek": [1, 2, 1, 2, 2],
+            "total_points": [5, 0, 8, 3, 6], "minutes": [90, 0, 90, 20, 90], "starts": [1, 0, 1, 0, 1],
+        })
+        history = build_feature_history(stats, spine, fixtures)
+        results = build_team_results(fixtures, spine, spine[["element_id", "fixture_id"]].assign(expected_goals=[0.7, 1.8, 0.5, 2.5]))
+        train, prediction, columns = assemble_features(
+            history, players, fixtures, results, player_snapshot(players, 3), [3],
+            ["total_points", "minutes"], "total_points", 3, priors=build_prior_season(self.summaries),
+        )
+        self.assertTrue(set(PRIOR_COLUMNS).issubset(columns))
+        self.assertEqual(train.loc[train.element_id == 11, "prior_points_per90"].tolist(), [5, 5])
+        self.assertEqual(train.loc[train.element_id == 22, "prior_season_known"].tolist(), [0, 0])
+        self.assertEqual(prediction.loc[prediction.element_id == 11, "prior_xgi_per90"].tolist(), [0.5])
+        self.assertEqual(train.drop(columns="total_points").columns.tolist(), prediction.columns.tolist())
 
 
 class PreparationTests(unittest.TestCase):
@@ -228,6 +330,7 @@ class SavedDataFeatureTests(unittest.TestCase):
         output_keys = [
             "features_file", "prediction_features_file", "training_matrix_file", "prediction_matrix_file",
             "player_snapshots_file", "feature_preprocessor_file", "feature_manifest_file", "prices_file", "feature_folds_dir",
+            "past_features_file",
         ]
         with tempfile.TemporaryDirectory() as directory:
             for key in output_keys:
@@ -247,6 +350,13 @@ class SavedDataFeatureTests(unittest.TestCase):
                 self.assertEqual(len(prediction), len(pd.read_parquet(PROJECT_ROOT / "data/players.parquet")))
                 self.assertEqual(train.drop(columns=report["target"]).columns.tolist(), prediction.columns.tolist())
                 self.assertNotIn(report["target"], processor.columns)
+                if report["past_seasons"]:
+                    past = pd.read_parquet(settings["paths"]["past_features_file"])
+                    self.assertEqual(past.columns.tolist(), ["season", *train.columns])
+                    self.assertEqual(past.groupby("season").size().to_dict(),
+                                     {entry["season"]: entry["rows"] for entry in report["past_seasons"]})
+                    self.assertFalse(past.duplicated(["season", "element_id", "gameweek"]).any())
+                    self.assertTrue(np.isfinite(past[report["target"]].to_numpy(dtype=float)).all())
                 stats = pd.read_parquet(PROJECT_ROOT / "data/gw_stats.parquet")
                 spine = pd.read_parquet(PROJECT_ROOT / "data/spine.parquet")
                 fixtures = pd.read_parquet(PROJECT_ROOT / "data/fixtures.parquet")

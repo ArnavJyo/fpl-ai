@@ -67,6 +67,39 @@ class RollingFeatureTests(unittest.TestCase):
         self.assertEqual(features.loc[3, "history_count_last_3"], 1)
         self.assertEqual(features.loc[3, "total_points_mean_last_5"], 7)
 
+    def test_season_to_date_uses_every_earlier_week(self) -> None:
+        features = build_rolling_features(self.history, [3], ["total_points"], season_to_date=True)
+        self.assertTrue(pd.isna(features.loc[0, "total_points_mean_season"]))
+        self.assertEqual(features.loc[3, "total_points_mean_season"], 8)
+        self.assertEqual(features.loc[5, "total_points_mean_season"], 7.8)
+        self.assertEqual(features.history_count_season.tolist(), [0, 1, 2, 3, 4, 5])
+        self.assertNotIn("total_points_mean_season", self.build(self.history).columns)
+
+    def test_per90_rates_weight_by_minutes_and_need_sixty_minutes(self) -> None:
+        history = pd.DataFrame({
+            "element_id": [1] * 5 + [2] * 2, "gameweek": [1, 2, 3, 4, 5, 1, 2],
+            "total_points": [0] * 7, "minutes": [90, 45, 0, 90, 0, 30, 90],
+            "expected_goals": [0.5, 0.5, 0.0, 1.0, 9.0, 0.4, 9.0],
+        })
+        features = build_rolling_features(
+            history, [3], ["minutes"], per90_stats=["expected_goals"], season_to_date=True,
+        )
+        self.assertTrue(pd.isna(features.loc[0, "expected_goals_per90_last_3"]))
+        self.assertEqual(features.loc[1, "expected_goals_per90_last_3"], 0.5)
+        # GW2-4: 1.5 xG in 135 minutes, not the 0.5 a per-gameweek mean reports.
+        self.assertEqual(features.loc[4, "expected_goals_per90_last_3"], 1.0)
+        self.assertAlmostEqual(features.loc[4, "expected_goals_per90_season"], 0.8)
+        # Thirty minutes is too small a sample to extrapolate to ninety.
+        self.assertTrue(pd.isna(features.loc[6, "expected_goals_per90_last_3"]))
+        changed = history.copy()
+        changed.loc[changed.gameweek == 5, ["minutes", "expected_goals"]] = [90, 99.0]
+        after = build_rolling_features(
+            changed, [3], ["minutes"], per90_stats=["expected_goals"], season_to_date=True,
+        )
+        assert_frame_equal(features, after)
+        with self.assertRaisesRegex(ValueError, "missing required columns"):
+            build_rolling_features(history.drop(columns="minutes"), [3], ["total_points"], per90_stats=["expected_goals"])
+
     def test_duplicate_player_weeks_are_rejected(self) -> None:
         duplicated = pd.concat([self.history, self.history.iloc[:1]])
         with self.assertRaisesRegex(ValueError, "one row per player per gameweek"):

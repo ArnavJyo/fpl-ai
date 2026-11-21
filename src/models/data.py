@@ -18,6 +18,13 @@ class FeatureDataset:
     history: pd.DataFrame
     prediction: pd.DataFrame
     manifest: dict
+    # Labelled rows from earlier seasons: extra training examples only. They
+    # are never scored, and their player IDs are unrelated to this season's.
+    past: pd.DataFrame | None = None
+
+    @property
+    def past_rows(self) -> int:
+        return 0 if self.past is None else len(self.past)
 
     @property
     def target(self) -> str:
@@ -89,6 +96,17 @@ def validate_dataset(dataset: FeatureDataset) -> None:
         raise ValueError("Historical targets must be finite and nonmissing.")
     if target in dataset.prediction.columns:
         raise ValueError("Prediction inputs must not contain the target.")
+    if dataset.past is not None:
+        required = ["season", *KEY, target, *columns]
+        missing = sorted(set(required).difference(dataset.past.columns))
+        if missing:
+            raise ValueError(f"past seasons are missing required columns: {missing}")
+        if dataset.past.duplicated(["season", *KEY]).any():
+            raise ValueError("past seasons need unique season/player/gameweek keys.")
+        if np.isinf(dataset.past[columns].to_numpy(dtype=float)).any():
+            raise ValueError("past-season features must not contain infinity.")
+        if not np.isfinite(dataset.past[target].to_numpy(dtype=float)).all():
+            raise ValueError("Past-season targets must be finite and nonmissing.")
     weeks = sorted(int(week) for week in dataset.history.gameweek.unique())
     if weeks != dataset.manifest["finished_gameweeks"]:
         raise ValueError("Historical gameweeks do not match the feature manifest.")
@@ -114,10 +132,26 @@ def load_feature_dataset(settings: dict | None = None) -> FeatureDataset:
         pd.read_parquet(PROJECT_ROOT / paths["prediction_features_file"]),
         manifest,
     )
+    # Only rows this feature build produced; a leftover file is ignored.
+    listed = manifest.get("past_seasons") or []
+    if listed:
+        dataset.past = pd.read_parquet(PROJECT_ROOT / paths["past_features_file"])
+        if dataset.past.groupby("season").size().to_dict() != {entry["season"]: entry["rows"] for entry in listed}:
+            raise ValueError("Past-season row counts do not match the manifest.")
     validate_dataset(dataset)
     dataset.history = dataset.history.sort_values(["gameweek", "element_id"]).reset_index(drop=True)
     dataset.prediction = dataset.prediction.sort_values(["gameweek", "element_id"]).reset_index(drop=True)
     return dataset
+
+
+def training_rows(dataset: FeatureDataset, current: pd.DataFrame) -> pd.DataFrame:
+    """Earlier seasons first, then this season's training weeks."""
+    columns = [dataset.target, *dataset.feature_columns]
+    if not dataset.past_rows:
+        return current[columns].reset_index(drop=True)
+    # Never-archived snapshot columns are empty in past seasons; a shared
+    # numeric type keeps them as ordinary unknown values when stacked.
+    return pd.concat([dataset.past[columns].astype(float), current[columns].astype(float)], ignore_index=True)
 
 
 def _float32(values: pd.DataFrame | pd.Series) -> np.ndarray:
@@ -128,17 +162,22 @@ def _float32(values: pd.DataFrame | pd.Series) -> np.ndarray:
 
 
 def prepare_folds(dataset: FeatureDataset, min_train_gameweeks: int, validation_window_gws: int) -> list[PreparedFold]:
-    """Keep whole weeks together and fit a separate schema on each training set."""
+    """Keep whole weeks together and fit a separate schema on each training set.
+
+    fold.train holds this season's training weeks; x_train and the fitted
+    preprocessor also cover any past-season rows, which precede them.
+    """
     validate_dataset(dataset)
     splits = walk_forward_splits(dataset.history, min_train_gameweeks, validation_window_gws)
     folds = []
     for split in splits:
         train = dataset.history.loc[dataset.history.gameweek.isin(split["train_gameweeks"])].reset_index(drop=True)
         validation = dataset.history.loc[dataset.history.gameweek.isin(split["validation_gameweeks"])].reset_index(drop=True)
-        processor = FeaturePreprocessor.fit(train, dataset.feature_columns)
+        fitting = training_rows(dataset, train)
+        processor = FeaturePreprocessor.fit(fitting, dataset.feature_columns)
         folds.append(PreparedFold(
             **split, train=train, validation=validation, processor=processor,
-            x_train=_float32(processor.transform(train)), y_train=_float32(train[dataset.target]),
+            x_train=_float32(processor.transform(fitting)), y_train=_float32(fitting[dataset.target]),
             x_validation=_float32(processor.transform(validation)), y_validation=_float32(validation[dataset.target]),
         ))
     return folds
@@ -172,11 +211,12 @@ def prepare_backtest(
     frames = [dataset.history.loc[dataset.history.gameweek.isin(weeks)].sort_values(KEY).reset_index(drop=True)
               for weeks in periods]
     train, validation, test = frames
-    processor = FeaturePreprocessor.fit(train, dataset.feature_columns)
+    fitting = training_rows(dataset, train)
+    processor = FeaturePreprocessor.fit(fitting, dataset.feature_columns)
     return PreparedBacktest(
         train_gameweeks=train_weeks, validation_gameweeks=validation_weeks, test_gameweeks=test_weeks,
         train=train, validation=validation, test=test, processor=processor,
-        x_train=_float32(processor.transform(train)), y_train=_float32(train[dataset.target]),
+        x_train=_float32(processor.transform(fitting)), y_train=_float32(fitting[dataset.target]),
         x_validation=_float32(processor.transform(validation)), y_validation=_float32(validation[dataset.target]),
         x_test=_float32(processor.transform(test)), y_test=_float32(test[dataset.target]),
     )

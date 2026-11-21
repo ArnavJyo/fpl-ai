@@ -41,15 +41,20 @@ class FplClient:
 
     def get(self, path: str, cache_name: str) -> Any:
         """Return the parsed JSON for `path`, using the cache when possible."""
-        cache_file = self.raw_dir / f"{cache_name}.json"
-        if cache_file.exists() and not self.refresh:
+        return json.loads(self.get_text(path, f"{cache_name}.json"))
+
+    def get_text(self, path: str, filename: str, permanent: bool = False) -> str:
+        """Return the raw response for `path`; permanent files ignore refresh."""
+        cache_file = self.raw_dir / filename
+        if cache_file.exists() and (permanent or not self.refresh):
             self.hits += 1
-            return json.loads(cache_file.read_text())
+            return cache_file.read_text()
 
         self.misses += 1
         payload = self._download(path)
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(payload)
-        return json.loads(payload)
+        return payload
 
     def get_many(self, items: list[tuple[str, str]], max_workers: int = 12) -> list[Any]:
         """Fetch (path, cache_name) pairs concurrently, preserving input order."""

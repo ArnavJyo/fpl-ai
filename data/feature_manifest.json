@@ -1,16 +1,35 @@
 {
   "season_id": "2026-08-21T17:30:00Z",
   "target": "total_points",
-  "prediction_gameweek": 6,
+  "prediction_gameweek": 12,
   "finished_gameweeks": [
     1,
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
   ],
-  "history_rows": 3216,
-  "prediction_rows": 667,
+  "history_rows": 6562,
+  "prediction_rows": 672,
+  "past_seasons": [
+    {
+      "season": "2023-24",
+      "rows": 28742
+    },
+    {
+      "season": "2024-25",
+      "rows": 26919
+    },
+    {
+      "season": "2025-26",
+      "rows": 29338
+    }
+  ],
   "feature_columns": [
     "history_count_last_3",
     "total_points_mean_last_3",
@@ -67,6 +86,10 @@
     "transfers_out_rate_prior",
     "transfer_net_rate_prior",
     "market_age_gameweeks",
+    "position_GKP",
+    "position_DEF",
+    "position_MID",
+    "position_FWD",
     "price_tenths_snapshot",
     "form_snapshot",
     "ownership_percent_snapshot",
@@ -74,10 +97,6 @@
     "is_penalty_taker",
     "is_corner_taker",
     "is_freekick_taker",
-    "position_GKP",
-    "position_DEF",
-    "position_MID",
-    "position_FWD",
     "status_a",
     "status_d",
     "status_i",
@@ -139,9 +158,11 @@
     "transfers_in_rate_prior",
     "transfers_out_rate_prior",
     "transfer_net_rate_prior",
-    "market_age_gameweeks"
-  ],
-  "excluded_unobserved_columns": [
+    "market_age_gameweeks",
+    "position_GKP",
+    "position_DEF",
+    "position_MID",
+    "position_FWD",
     "price_tenths_snapshot",
     "form_snapshot",
     "ownership_percent_snapshot",
@@ -149,16 +170,13 @@
     "is_penalty_taker",
     "is_corner_taker",
     "is_freekick_taker",
-    "position_GKP",
-    "position_DEF",
-    "position_MID",
-    "position_FWD",
     "status_a",
     "status_d",
     "status_i",
     "status_s",
     "status_u"
   ],
+  "excluded_unobserved_columns": [],
   "baseline_feature_column": "total_points_mean_last_5",
   "matrix_columns": [
     "history_count_last_3",
@@ -216,6 +234,22 @@
     "transfers_out_rate_prior",
     "transfer_net_rate_prior",
     "market_age_gameweeks",
+    "position_GKP",
+    "position_DEF",
+    "position_MID",
+    "position_FWD",
+    "price_tenths_snapshot",
+    "form_snapshot",
+    "ownership_percent_snapshot",
+    "availability_pct",
+    "is_penalty_taker",
+    "is_corner_taker",
+    "is_freekick_taker",
+    "status_a",
+    "status_d",
+    "status_i",
+    "status_s",
+    "status_u",
     "history_count_last_3__missing",
     "total_points_mean_last_3__missing",
     "minutes_mean_last_3__missing",
@@ -270,19 +304,60 @@
     "transfers_in_rate_prior__missing",
     "transfers_out_rate_prior__missing",
     "transfer_net_rate_prior__missing",
-    "market_age_gameweeks__missing"
+    "market_age_gameweeks__missing",
+    "position_GKP__missing",
+    "position_DEF__missing",
+    "position_MID__missing",
+    "position_FWD__missing",
+    "price_tenths_snapshot__missing",
+    "form_snapshot__missing",
+    "ownership_percent_snapshot__missing",
+    "availability_pct__missing",
+    "is_penalty_taker__missing",
+    "is_corner_taker__missing",
+    "is_freekick_taker__missing",
+    "status_a__missing",
+    "status_d__missing",
+    "status_i__missing",
+    "status_s__missing",
+    "status_u__missing"
   ],
-  "folds": [],
-  "training_ready": false,
-  "validation_ready": false,
-  "bootstrap_cache_observed_at": "2026-10-04T14:47:30.809145212+00:00",
-  "bootstrap_cache_age_hours": 0.0026456402777777777,
+  "folds": [
+    {
+      "train_gameweeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "validation_gameweeks": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "directory": "fold_1",
+      "train_rows": 3883,
+      "validation_rows": 2679
+    }
+  ],
+  "training_ready": true,
+  "validation_ready": true,
+  "bootstrap_cache_observed_at": "2026-11-21T12:24:11.196101904+00:00",
+  "bootstrap_cache_age_hours": 0.006139870277777778,
   "full_history_preprocessor_fit_gameweeks": [
     1,
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
   ],
   "historical_schedule_assumption": "Saved fixture assignment is assumed to match its pre-deadline schedule; past schedules are not archived.",
   "snapshot_timestamp_source": "Cached bootstrap file modification time; this is a local provenance proxy."

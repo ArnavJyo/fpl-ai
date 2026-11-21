@@ -1,0 +1,3392 @@
+{
+  "generated_at": "2026-11-18T13:27:23.161498+00:00",
+  "source_snapshot_observed_at": "2026-11-18T13:12:06.014369965+00:00",
+  "season_id": "2026-08-21T17:30:00Z",
+  "gameweek": 11,
+  "model_checkpoint": "/Users/arnavjyotshi/fpl-ai/models/model_gw10.pt",
+  "training_status": "evaluated",
+  "trained_gameweeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "validation_metrics": {
+    "mae": 1.0504716450390907,
+    "rmse": 2.107521124941988,
+    "mean_error": -0.44682894033609644
+  },
+  "baseline_comparison": {
+    "beats_baseline_mae": true,
+    "beats_baseline_rmse": true
+  },
+  "predictions": [
+    {
+      "element_id": 1,
+      "gameweek": 11,
+      "predicted_points": 4.974320888519287
+    },
+    {
+      "element_id": 2,
+      "gameweek": 11,
+      "predicted_points": 0.029121870175004005
+    },
+    {
+      "element_id": 3,
+      "gameweek": 11,
+      "predicted_points": 0.027210811153054237
+    },
+    {
+      "element_id": 4,
+      "gameweek": 11,
+      "predicted_points": 4.094571113586426
+    },
+    {
+      "element_id": 5,
+      "gameweek": 11,
+      "predicted_points": 1.9216015338897705
+    },
+    {
+      "element_id": 6,
+      "gameweek": 11,
+      "predicted_points": 0.5662407875061035
+    },
+    {
+      "element_id": 7,
+      "gameweek": 11,
+      "predicted_points": 1.1851097345352173
+    },
+    {
+      "element_id": 8,
+      "gameweek": 11,
+      "predicted_points": 5.300337314605713
+    },
+    {
+      "element_id": 9,
+      "gameweek": 11,
+      "predicted_points": 0.8625879883766174
+    },
+    {
+      "element_id": 10,
+      "gameweek": 11,
+      "predicted_points": 1.1922253370285034
+    },
+    {
+      "element_id": 11,
+      "gameweek": 11,
+      "predicted_points": 0.2549918591976166
+    },
+    {
+      "element_id": 12,
+      "gameweek": 11,
+      "predicted_points": 0.7450457811355591
+    },
+    {
+      "element_id": 13,
+      "gameweek": 11,
+      "predicted_points": 2.9090538024902344
+    },
+    {
+      "element_id": 14,
+      "gameweek": 11,
+      "predicted_points": 1.4849164485931396
+    },
+    {
+      "element_id": 15,
+      "gameweek": 11,
+      "predicted_points": 2.9867725372314453
+    },
+    {
+      "element_id": 16,
+      "gameweek": 11,
+      "predicted_points": 2.340233325958252
+    },
+    {
+      "element_id": 17,
+      "gameweek": 11,
+      "predicted_points": 1.5299303531646729
+    },
+    {
+      "element_id": 18,
+      "gameweek": 11,
+      "predicted_points": 0.02560345083475113
+    },
+    {
+      "element_id": 19,
+      "gameweek": 11,
+      "predicted_points": 0.08064279705286026
+    },
+    {
+      "element_id": 20,
+      "gameweek": 11,
+      "predicted_points": -0.006913129240274429
+    },
+    {
+      "element_id": 21,
+      "gameweek": 11,
+      "predicted_points": 0.052980706095695496
+    },
+    {
+      "element_id": 22,
+      "gameweek": 11,
+      "predicted_points": 0.012966662645339966
+    },
+    {
+      "element_id": 23,
+      "gameweek": 11,
+      "predicted_points": 0.013858074322342873
+    },
+    {
+      "element_id": 24,
+      "gameweek": 11,
+      "predicted_points": 0.013737447559833527
+    },
+    {
+      "element_id": 25,
+      "gameweek": 11,
+      "predicted_points": 1.9212307929992676
+    },
+    {
+      "element_id": 26,
+      "gameweek": 11,
+      "predicted_points": 2.0957319736480713
+    },
+    {
+      "element_id": 27,
+      "gameweek": 11,
+      "predicted_points": 0.01788441836833954
+    },
+    {
+      "element_id": 28,
+      "gameweek": 11,
+      "predicted_points": 0.035390257835388184
+    },
+    {
+      "element_id": 29,
+      "gameweek": 11,
+      "predicted_points": 0.029934987425804138
+    },
+    {
+      "element_id": 30,
+      "gameweek": 11,
+      "predicted_points": 0.008441679179668427
+    },
+    {
+      "element_id": 31,
+      "gameweek": 11,
+      "predicted_points": 3.446737289428711
+    },
+    {
+      "element_id": 32,
+      "gameweek": 11,
+      "predicted_points": 0.6165133118629456
+    },
+    {
+      "element_id": 33,
+      "gameweek": 11,
+      "predicted_points": 0.5315017700195312
+    },
+    {
+      "element_id": 34,
+      "gameweek": 11,
+      "predicted_points": 2.2693045139312744
+    },
+    {
+      "element_id": 35,
+      "gameweek": 11,
+      "predicted_points": 0.06299896538257599
+    },
+    {
+      "element_id": 36,
+      "gameweek": 11,
+      "predicted_points": 2.241659641265869
+    },
+    {
+      "element_id": 37,
+      "gameweek": 11,
+      "predicted_points": 2.8373818397521973
+    },
+    {
+      "element_id": 38,
+      "gameweek": 11,
+      "predicted_points": 0.008880138397216797
+    },
+    {
+      "element_id": 39,
+      "gameweek": 11,
+      "predicted_points": 0.005752541124820709
+    },
+    {
+      "element_id": 40,
+      "gameweek": 11,
+      "predicted_points": 6.389576435089111
+    },
+    {
+      "element_id": 41,
+      "gameweek": 11,
+      "predicted_points": 1.2080669403076172
+    },
+    {
+      "element_id": 42,
+      "gameweek": 11,
+      "predicted_points": 0.06707573682069778
+    },
+    {
+      "element_id": 43,
+      "gameweek": 11,
+      "predicted_points": 1.0555312633514404
+    },
+    {
+      "element_id": 44,
+      "gameweek": 11,
+      "predicted_points": 0.013686371967196465
+    },
+    {
+      "element_id": 45,
+      "gameweek": 11,
+      "predicted_points": 2.507478713989258
+    },
+    {
+      "element_id": 46,
+      "gameweek": 11,
+      "predicted_points": 1.3707897663116455
+    },
+    {
+      "element_id": 47,
+      "gameweek": 11,
+      "predicted_points": 2.877699375152588
+    },
+    {
+      "element_id": 48,
+      "gameweek": 11,
+      "predicted_points": 0.01220739632844925
+    },
+    {
+      "element_id": 49,
+      "gameweek": 11,
+      "predicted_points": 0.007754042744636536
+    },
+    {
+      "element_id": 50,
+      "gameweek": 11,
+      "predicted_points": 0.06452187150716782
+    },
+    {
+      "element_id": 51,
+      "gameweek": 11,
+      "predicted_points": 0.2664283812046051
+    },
+    {
+      "element_id": 52,
+      "gameweek": 11,
+      "predicted_points": 1.8278701305389404
+    },
+    {
+      "element_id": 53,
+      "gameweek": 11,
+      "predicted_points": 1.5391522645950317
+    },
+    {
+      "element_id": 54,
+      "gameweek": 11,
+      "predicted_points": 1.7387216091156006
+    },
+    {
+      "element_id": 55,
+      "gameweek": 11,
+      "predicted_points": 0.12864738702774048
+    },
+    {
+      "element_id": 56,
+      "gameweek": 11,
+      "predicted_points": 0.18476998805999756
+    },
+    {
+      "element_id": 57,
+      "gameweek": 11,
+      "predicted_points": 2.638770341873169
+    },
+    {
+      "element_id": 58,
+      "gameweek": 11,
+      "predicted_points": 0.03566839545965195
+    },
+    {
+      "element_id": 59,
+      "gameweek": 11,
+      "predicted_points": -0.0029056519269943237
+    },
+    {
+      "element_id": 60,
+      "gameweek": 11,
+      "predicted_points": 2.928058385848999
+    },
+    {
+      "element_id": 61,
+      "gameweek": 11,
+      "predicted_points": 2.534703493118286
+    },
+    {
+      "element_id": 62,
+      "gameweek": 11,
+      "predicted_points": 0.9495755434036255
+    },
+    {
+      "element_id": 63,
+      "gameweek": 11,
+      "predicted_points": 0.012446336448192596
+    },
+    {
+      "element_id": 64,
+      "gameweek": 11,
+      "predicted_points": 2.3375868797302246
+    },
+    {
+      "element_id": 65,
+      "gameweek": 11,
+      "predicted_points": 0.008440136909484863
+    },
+    {
+      "element_id": 66,
+      "gameweek": 11,
+      "predicted_points": 0.09015033394098282
+    },
+    {
+      "element_id": 67,
+      "gameweek": 11,
+      "predicted_points": 2.584860324859619
+    },
+    {
+      "element_id": 68,
+      "gameweek": 11,
+      "predicted_points": 2.799406051635742
+    },
+    {
+      "element_id": 69,
+      "gameweek": 11,
+      "predicted_points": 0.47621452808380127
+    },
+    {
+      "element_id": 70,
+      "gameweek": 11,
+      "predicted_points": 2.3514230251312256
+    },
+    {
+      "element_id": 71,
+      "gameweek": 11,
+      "predicted_points": 1.5453468561172485
+    },
+    {
+      "element_id": 72,
+      "gameweek": 11,
+      "predicted_points": 0.4191047251224518
+    },
+    {
+      "element_id": 73,
+      "gameweek": 11,
+      "predicted_points": 2.5738272666931152
+    },
+    {
+      "element_id": 74,
+      "gameweek": 11,
+      "predicted_points": 0.06613324582576752
+    },
+    {
+      "element_id": 75,
+      "gameweek": 11,
+      "predicted_points": 1.817448616027832
+    },
+    {
+      "element_id": 76,
+      "gameweek": 11,
+      "predicted_points": 0.011603303253650665
+    },
+    {
+      "element_id": 77,
+      "gameweek": 11,
+      "predicted_points": 0.792044460773468
+    },
+    {
+      "element_id": 78,
+      "gameweek": 11,
+      "predicted_points": 2.255340576171875
+    },
+    {
+      "element_id": 79,
+      "gameweek": 11,
+      "predicted_points": 2.5758700370788574
+    },
+    {
+      "element_id": 80,
+      "gameweek": 11,
+      "predicted_points": 0.010701321065425873
+    },
+    {
+      "element_id": 81,
+      "gameweek": 11,
+      "predicted_points": 1.2196136713027954
+    },
+    {
+      "element_id": 82,
+      "gameweek": 11,
+      "predicted_points": 2.3654661178588867
+    },
+    {
+      "element_id": 83,
+      "gameweek": 11,
+      "predicted_points": 0.02365918830037117
+    },
+    {
+      "element_id": 84,
+      "gameweek": 11,
+      "predicted_points": 0.11273791640996933
+    },
+    {
+      "element_id": 85,
+      "gameweek": 11,
+      "predicted_points": 2.264068603515625
+    },
+    {
+      "element_id": 86,
+      "gameweek": 11,
+      "predicted_points": 2.19281005859375
+    },
+    {
+      "element_id": 87,
+      "gameweek": 11,
+      "predicted_points": 2.543861150741577
+    },
+    {
+      "element_id": 88,
+      "gameweek": 11,
+      "predicted_points": 2.597914695739746
+    },
+    {
+      "element_id": 89,
+      "gameweek": 11,
+      "predicted_points": 0.011318117380142212
+    },
+    {
+      "element_id": 90,
+      "gameweek": 11,
+      "predicted_points": 0.23178747296333313
+    },
+    {
+      "element_id": 91,
+      "gameweek": 11,
+      "predicted_points": 2.655093193054199
+    },
+    {
+      "element_id": 92,
+      "gameweek": 11,
+      "predicted_points": 0.05770249292254448
+    },
+    {
+      "element_id": 93,
+      "gameweek": 11,
+      "predicted_points": 0.14534780383110046
+    },
+    {
+      "element_id": 94,
+      "gameweek": 11,
+      "predicted_points": 2.7673287391662598
+    },
+    {
+      "element_id": 95,
+      "gameweek": 11,
+      "predicted_points": 1.775571584701538
+    },
+    {
+      "element_id": 96,
+      "gameweek": 11,
+      "predicted_points": 1.0986477136611938
+    },
+    {
+      "element_id": 97,
+      "gameweek": 11,
+      "predicted_points": 2.350006580352783
+    },
+    {
+      "element_id": 98,
+      "gameweek": 11,
+      "predicted_points": 2.100942611694336
+    },
+    {
+      "element_id": 99,
+      "gameweek": 11,
+      "predicted_points": 0.012766819447278976
+    },
+    {
+      "element_id": 100,
+      "gameweek": 11,
+      "predicted_points": 0.013603273779153824
+    },
+    {
+      "element_id": 101,
+      "gameweek": 11,
+      "predicted_points": 2.1614859104156494
+    },
+    {
+      "element_id": 102,
+      "gameweek": 11,
+      "predicted_points": 0.6311555504798889
+    },
+    {
+      "element_id": 103,
+      "gameweek": 11,
+      "predicted_points": 0.007622510194778442
+    },
+    {
+      "element_id": 104,
+      "gameweek": 11,
+      "predicted_points": 0.047728631645441055
+    },
+    {
+      "element_id": 105,
+      "gameweek": 11,
+      "predicted_points": 1.3915624618530273
+    },
+    {
+      "element_id": 106,
+      "gameweek": 11,
+      "predicted_points": 0.27174365520477295
+    },
+    {
+      "element_id": 107,
+      "gameweek": 11,
+      "predicted_points": 0.007030729204416275
+    },
+    {
+      "element_id": 108,
+      "gameweek": 11,
+      "predicted_points": 1.2423205375671387
+    },
+    {
+      "element_id": 109,
+      "gameweek": 11,
+      "predicted_points": 3.0360593795776367
+    },
+    {
+      "element_id": 110,
+      "gameweek": 11,
+      "predicted_points": 2.9523186683654785
+    },
+    {
+      "element_id": 111,
+      "gameweek": 11,
+      "predicted_points": 0.04584963247179985
+    },
+    {
+      "element_id": 112,
+      "gameweek": 11,
+      "predicted_points": 2.909780979156494
+    },
+    {
+      "element_id": 113,
+      "gameweek": 11,
+      "predicted_points": 0.9041985869407654
+    },
+    {
+      "element_id": 114,
+      "gameweek": 11,
+      "predicted_points": 1.8468440771102905
+    },
+    {
+      "element_id": 115,
+      "gameweek": 11,
+      "predicted_points": 5.320138454437256
+    },
+    {
+      "element_id": 116,
+      "gameweek": 11,
+      "predicted_points": 2.476504325866699
+    },
+    {
+      "element_id": 117,
+      "gameweek": 11,
+      "predicted_points": 0.05517248436808586
+    },
+    {
+      "element_id": 118,
+      "gameweek": 11,
+      "predicted_points": 0.008940909057855606
+    },
+    {
+      "element_id": 119,
+      "gameweek": 11,
+      "predicted_points": 1.9701837301254272
+    },
+    {
+      "element_id": 120,
+      "gameweek": 11,
+      "predicted_points": 0.13826602697372437
+    },
+    {
+      "element_id": 121,
+      "gameweek": 11,
+      "predicted_points": 0.02971097268164158
+    },
+    {
+      "element_id": 122,
+      "gameweek": 11,
+      "predicted_points": 0.666425883769989
+    },
+    {
+      "element_id": 123,
+      "gameweek": 11,
+      "predicted_points": 1.3202539682388306
+    },
+    {
+      "element_id": 124,
+      "gameweek": 11,
+      "predicted_points": 2.3171465396881104
+    },
+    {
+      "element_id": 125,
+      "gameweek": 11,
+      "predicted_points": 1.1414508819580078
+    },
+    {
+      "element_id": 126,
+      "gameweek": 11,
+      "predicted_points": 0.11834578216075897
+    },
+    {
+      "element_id": 127,
+      "gameweek": 11,
+      "predicted_points": 2.24525785446167
+    },
+    {
+      "element_id": 128,
+      "gameweek": 11,
+      "predicted_points": 0.008510466665029526
+    },
+    {
+      "element_id": 129,
+      "gameweek": 11,
+      "predicted_points": 1.9652910232543945
+    },
+    {
+      "element_id": 130,
+      "gameweek": 11,
+      "predicted_points": 0.7480290532112122
+    },
+    {
+      "element_id": 131,
+      "gameweek": 11,
+      "predicted_points": 0.13903217017650604
+    },
+    {
+      "element_id": 132,
+      "gameweek": 11,
+      "predicted_points": 0.006100472062826157
+    },
+    {
+      "element_id": 133,
+      "gameweek": 11,
+      "predicted_points": 0.008412424474954605
+    },
+    {
+      "element_id": 134,
+      "gameweek": 11,
+      "predicted_points": 0.04279647395014763
+    },
+    {
+      "element_id": 135,
+      "gameweek": 11,
+      "predicted_points": 0.01227317750453949
+    },
+    {
+      "element_id": 136,
+      "gameweek": 11,
+      "predicted_points": 1.5491926670074463
+    },
+    {
+      "element_id": 137,
+      "gameweek": 11,
+      "predicted_points": 0.014451771974563599
+    },
+    {
+      "element_id": 138,
+      "gameweek": 11,
+      "predicted_points": 2.3113582134246826
+    },
+    {
+      "element_id": 139,
+      "gameweek": 11,
+      "predicted_points": 0.009684160351753235
+    },
+    {
+      "element_id": 140,
+      "gameweek": 11,
+      "predicted_points": 0.00428413599729538
+    },
+    {
+      "element_id": 141,
+      "gameweek": 11,
+      "predicted_points": 0.000834241509437561
+    },
+    {
+      "element_id": 142,
+      "gameweek": 11,
+      "predicted_points": -0.005017578601837158
+    },
+    {
+      "element_id": 143,
+      "gameweek": 11,
+      "predicted_points": 0.01835564151406288
+    },
+    {
+      "element_id": 144,
+      "gameweek": 11,
+      "predicted_points": 1.0227950811386108
+    },
+    {
+      "element_id": 145,
+      "gameweek": 11,
+      "predicted_points": 1.653354525566101
+    },
+    {
+      "element_id": 146,
+      "gameweek": 11,
+      "predicted_points": 0.0072562433779239655
+    },
+    {
+      "element_id": 147,
+      "gameweek": 11,
+      "predicted_points": 0.32775160670280457
+    },
+    {
+      "element_id": 148,
+      "gameweek": 11,
+      "predicted_points": 0.045414794236421585
+    },
+    {
+      "element_id": 149,
+      "gameweek": 11,
+      "predicted_points": 2.318988561630249
+    },
+    {
+      "element_id": 150,
+      "gameweek": 11,
+      "predicted_points": 0.008146189153194427
+    },
+    {
+      "element_id": 151,
+      "gameweek": 11,
+      "predicted_points": 0.6161475777626038
+    },
+    {
+      "element_id": 152,
+      "gameweek": 11,
+      "predicted_points": 2.0085058212280273
+    },
+    {
+      "element_id": 153,
+      "gameweek": 11,
+      "predicted_points": 1.7796580791473389
+    },
+    {
+      "element_id": 154,
+      "gameweek": 11,
+      "predicted_points": 3.740302085876465
+    },
+    {
+      "element_id": 155,
+      "gameweek": 11,
+      "predicted_points": 3.149536609649658
+    },
+    {
+      "element_id": 156,
+      "gameweek": 11,
+      "predicted_points": 2.803974151611328
+    },
+    {
+      "element_id": 157,
+      "gameweek": 11,
+      "predicted_points": 2.25142240524292
+    },
+    {
+      "element_id": 158,
+      "gameweek": 11,
+      "predicted_points": 0.028192009776830673
+    },
+    {
+      "element_id": 159,
+      "gameweek": 11,
+      "predicted_points": 2.938960313796997
+    },
+    {
+      "element_id": 160,
+      "gameweek": 11,
+      "predicted_points": 0.8917996883392334
+    },
+    {
+      "element_id": 161,
+      "gameweek": 11,
+      "predicted_points": 1.8330895900726318
+    },
+    {
+      "element_id": 162,
+      "gameweek": 11,
+      "predicted_points": 1.39878249168396
+    },
+    {
+      "element_id": 163,
+      "gameweek": 11,
+      "predicted_points": 0.006629809737205505
+    },
+    {
+      "element_id": 164,
+      "gameweek": 11,
+      "predicted_points": 1.4556069374084473
+    },
+    {
+      "element_id": 165,
+      "gameweek": 11,
+      "predicted_points": 1.553457498550415
+    },
+    {
+      "element_id": 166,
+      "gameweek": 11,
+      "predicted_points": 3.3361566066741943
+    },
+    {
+      "element_id": 167,
+      "gameweek": 11,
+      "predicted_points": 1.3767974376678467
+    },
+    {
+      "element_id": 168,
+      "gameweek": 11,
+      "predicted_points": 0.008541297167539597
+    },
+    {
+      "element_id": 169,
+      "gameweek": 11,
+      "predicted_points": 0.09568732976913452
+    },
+    {
+      "element_id": 170,
+      "gameweek": 11,
+      "predicted_points": 0.33567705750465393
+    },
+    {
+      "element_id": 171,
+      "gameweek": 11,
+      "predicted_points": 0.0013102144002914429
+    },
+    {
+      "element_id": 172,
+      "gameweek": 11,
+      "predicted_points": 0.09145005792379379
+    },
+    {
+      "element_id": 173,
+      "gameweek": 11,
+      "predicted_points": 0.24875211715698242
+    },
+    {
+      "element_id": 174,
+      "gameweek": 11,
+      "predicted_points": 0.017755748704075813
+    },
+    {
+      "element_id": 175,
+      "gameweek": 11,
+      "predicted_points": 2.9087207317352295
+    },
+    {
+      "element_id": 176,
+      "gameweek": 11,
+      "predicted_points": 2.8299150466918945
+    },
+    {
+      "element_id": 177,
+      "gameweek": 11,
+      "predicted_points": 0.2912466824054718
+    },
+    {
+      "element_id": 178,
+      "gameweek": 11,
+      "predicted_points": 0.2073880136013031
+    },
+    {
+      "element_id": 179,
+      "gameweek": 11,
+      "predicted_points": 0.16390663385391235
+    },
+    {
+      "element_id": 180,
+      "gameweek": 11,
+      "predicted_points": 0.008713826537132263
+    },
+    {
+      "element_id": 181,
+      "gameweek": 11,
+      "predicted_points": 0.00992245227098465
+    },
+    {
+      "element_id": 182,
+      "gameweek": 11,
+      "predicted_points": 0.010760888457298279
+    },
+    {
+      "element_id": 183,
+      "gameweek": 11,
+      "predicted_points": 1.8257334232330322
+    },
+    {
+      "element_id": 184,
+      "gameweek": 11,
+      "predicted_points": 1.864478349685669
+    },
+    {
+      "element_id": 185,
+      "gameweek": 11,
+      "predicted_points": 2.3627066612243652
+    },
+    {
+      "element_id": 186,
+      "gameweek": 11,
+      "predicted_points": 0.8642455339431763
+    },
+    {
+      "element_id": 187,
+      "gameweek": 11,
+      "predicted_points": 0.012297183275222778
+    },
+    {
+      "element_id": 188,
+      "gameweek": 11,
+      "predicted_points": 1.9361082315444946
+    },
+    {
+      "element_id": 189,
+      "gameweek": 11,
+      "predicted_points": 0.1686020791530609
+    },
+    {
+      "element_id": 190,
+      "gameweek": 11,
+      "predicted_points": 0.6322805285453796
+    },
+    {
+      "element_id": 191,
+      "gameweek": 11,
+      "predicted_points": 0.00978207215666771
+    },
+    {
+      "element_id": 192,
+      "gameweek": 11,
+      "predicted_points": 0.012634582817554474
+    },
+    {
+      "element_id": 193,
+      "gameweek": 11,
+      "predicted_points": 0.016723403707146645
+    },
+    {
+      "element_id": 194,
+      "gameweek": 11,
+      "predicted_points": 1.7888615131378174
+    },
+    {
+      "element_id": 195,
+      "gameweek": 11,
+      "predicted_points": 0.46795833110809326
+    },
+    {
+      "element_id": 196,
+      "gameweek": 11,
+      "predicted_points": 0.009827766567468643
+    },
+    {
+      "element_id": 197,
+      "gameweek": 11,
+      "predicted_points": 0.005783312022686005
+    },
+    {
+      "element_id": 198,
+      "gameweek": 11,
+      "predicted_points": 1.2501788139343262
+    },
+    {
+      "element_id": 199,
+      "gameweek": 11,
+      "predicted_points": 0.5287218689918518
+    },
+    {
+      "element_id": 200,
+      "gameweek": 11,
+      "predicted_points": 0.38830068707466125
+    },
+    {
+      "element_id": 201,
+      "gameweek": 11,
+      "predicted_points": 1.4151424169540405
+    },
+    {
+      "element_id": 202,
+      "gameweek": 11,
+      "predicted_points": 2.474724769592285
+    },
+    {
+      "element_id": 203,
+      "gameweek": 11,
+      "predicted_points": 1.4799448251724243
+    },
+    {
+      "element_id": 204,
+      "gameweek": 11,
+      "predicted_points": 2.4475948810577393
+    },
+    {
+      "element_id": 205,
+      "gameweek": 11,
+      "predicted_points": 0.007785119116306305
+    },
+    {
+      "element_id": 206,
+      "gameweek": 11,
+      "predicted_points": 0.008739855140447617
+    },
+    {
+      "element_id": 207,
+      "gameweek": 11,
+      "predicted_points": 0.7902452349662781
+    },
+    {
+      "element_id": 208,
+      "gameweek": 11,
+      "predicted_points": 0.057422950863838196
+    },
+    {
+      "element_id": 209,
+      "gameweek": 11,
+      "predicted_points": 1.5689184665679932
+    },
+    {
+      "element_id": 210,
+      "gameweek": 11,
+      "predicted_points": 2.5887529850006104
+    },
+    {
+      "element_id": 211,
+      "gameweek": 11,
+      "predicted_points": 2.2149605751037598
+    },
+    {
+      "element_id": 212,
+      "gameweek": 11,
+      "predicted_points": 0.4987429082393646
+    },
+    {
+      "element_id": 213,
+      "gameweek": 11,
+      "predicted_points": 0.8821680545806885
+    },
+    {
+      "element_id": 214,
+      "gameweek": 11,
+      "predicted_points": 2.3743410110473633
+    },
+    {
+      "element_id": 215,
+      "gameweek": 11,
+      "predicted_points": 0.008495591580867767
+    },
+    {
+      "element_id": 216,
+      "gameweek": 11,
+      "predicted_points": 0.009073145687580109
+    },
+    {
+      "element_id": 217,
+      "gameweek": 11,
+      "predicted_points": 0.007973924279212952
+    },
+    {
+      "element_id": 218,
+      "gameweek": 11,
+      "predicted_points": 0.04201405122876167
+    },
+    {
+      "element_id": 219,
+      "gameweek": 11,
+      "predicted_points": 0.0077375322580337524
+    },
+    {
+      "element_id": 220,
+      "gameweek": 11,
+      "predicted_points": 0.007072173058986664
+    },
+    {
+      "element_id": 221,
+      "gameweek": 11,
+      "predicted_points": 0.03782912343740463
+    },
+    {
+      "element_id": 222,
+      "gameweek": 11,
+      "predicted_points": 0.26408690214157104
+    },
+    {
+      "element_id": 223,
+      "gameweek": 11,
+      "predicted_points": 0.028246238827705383
+    },
+    {
+      "element_id": 224,
+      "gameweek": 11,
+      "predicted_points": 1.0402262210845947
+    },
+    {
+      "element_id": 225,
+      "gameweek": 11,
+      "predicted_points": 0.005143113434314728
+    },
+    {
+      "element_id": 226,
+      "gameweek": 11,
+      "predicted_points": 2.4461827278137207
+    },
+    {
+      "element_id": 227,
+      "gameweek": 11,
+      "predicted_points": 0.029142605140805244
+    },
+    {
+      "element_id": 228,
+      "gameweek": 11,
+      "predicted_points": 0.024685531854629517
+    },
+    {
+      "element_id": 229,
+      "gameweek": 11,
+      "predicted_points": 3.4643545150756836
+    },
+    {
+      "element_id": 230,
+      "gameweek": 11,
+      "predicted_points": 2.0422470569610596
+    },
+    {
+      "element_id": 231,
+      "gameweek": 11,
+      "predicted_points": 0.8550757169723511
+    },
+    {
+      "element_id": 232,
+      "gameweek": 11,
+      "predicted_points": 1.6711183786392212
+    },
+    {
+      "element_id": 233,
+      "gameweek": 11,
+      "predicted_points": 2.1092369556427
+    },
+    {
+      "element_id": 234,
+      "gameweek": 11,
+      "predicted_points": 0.00851484015583992
+    },
+    {
+      "element_id": 235,
+      "gameweek": 11,
+      "predicted_points": 0.005961515009403229
+    },
+    {
+      "element_id": 236,
+      "gameweek": 11,
+      "predicted_points": 2.3932878971099854
+    },
+    {
+      "element_id": 237,
+      "gameweek": 11,
+      "predicted_points": 2.635897636413574
+    },
+    {
+      "element_id": 238,
+      "gameweek": 11,
+      "predicted_points": 1.134347915649414
+    },
+    {
+      "element_id": 239,
+      "gameweek": 11,
+      "predicted_points": 2.7662553787231445
+    },
+    {
+      "element_id": 240,
+      "gameweek": 11,
+      "predicted_points": 1.6615723371505737
+    },
+    {
+      "element_id": 241,
+      "gameweek": 11,
+      "predicted_points": 1.6508097648620605
+    },
+    {
+      "element_id": 242,
+      "gameweek": 11,
+      "predicted_points": 2.3869457244873047
+    },
+    {
+      "element_id": 243,
+      "gameweek": 11,
+      "predicted_points": 0.6162714958190918
+    },
+    {
+      "element_id": 244,
+      "gameweek": 11,
+      "predicted_points": 2.4835503101348877
+    },
+    {
+      "element_id": 245,
+      "gameweek": 11,
+      "predicted_points": 1.2003461122512817
+    },
+    {
+      "element_id": 246,
+      "gameweek": 11,
+      "predicted_points": 2.0569615364074707
+    },
+    {
+      "element_id": 247,
+      "gameweek": 11,
+      "predicted_points": 1.1135022640228271
+    },
+    {
+      "element_id": 248,
+      "gameweek": 11,
+      "predicted_points": 0.013889994472265244
+    },
+    {
+      "element_id": 249,
+      "gameweek": 11,
+      "predicted_points": 2.7040092945098877
+    },
+    {
+      "element_id": 250,
+      "gameweek": 11,
+      "predicted_points": 2.0909736156463623
+    },
+    {
+      "element_id": 251,
+      "gameweek": 11,
+      "predicted_points": 0.030063020065426826
+    },
+    {
+      "element_id": 252,
+      "gameweek": 11,
+      "predicted_points": -0.0036037415266036987
+    },
+    {
+      "element_id": 253,
+      "gameweek": 11,
+      "predicted_points": 0.11377964168787003
+    },
+    {
+      "element_id": 254,
+      "gameweek": 11,
+      "predicted_points": 1.996187448501587
+    },
+    {
+      "element_id": 255,
+      "gameweek": 11,
+      "predicted_points": 0.058896176517009735
+    },
+    {
+      "element_id": 256,
+      "gameweek": 11,
+      "predicted_points": 0.9325821995735168
+    },
+    {
+      "element_id": 257,
+      "gameweek": 11,
+      "predicted_points": 2.1611733436584473
+    },
+    {
+      "element_id": 258,
+      "gameweek": 11,
+      "predicted_points": 2.0115511417388916
+    },
+    {
+      "element_id": 259,
+      "gameweek": 11,
+      "predicted_points": 2.09271502494812
+    },
+    {
+      "element_id": 260,
+      "gameweek": 11,
+      "predicted_points": 2.0110278129577637
+    },
+    {
+      "element_id": 261,
+      "gameweek": 11,
+      "predicted_points": 2.49481201171875
+    },
+    {
+      "element_id": 262,
+      "gameweek": 11,
+      "predicted_points": 0.15588721632957458
+    },
+    {
+      "element_id": 263,
+      "gameweek": 11,
+      "predicted_points": 0.11652863770723343
+    },
+    {
+      "element_id": 264,
+      "gameweek": 11,
+      "predicted_points": 1.9439787864685059
+    },
+    {
+      "element_id": 265,
+      "gameweek": 11,
+      "predicted_points": 1.6580196619033813
+    },
+    {
+      "element_id": 266,
+      "gameweek": 11,
+      "predicted_points": 0.035461969673633575
+    },
+    {
+      "element_id": 267,
+      "gameweek": 11,
+      "predicted_points": 0.7528342604637146
+    },
+    {
+      "element_id": 268,
+      "gameweek": 11,
+      "predicted_points": 2.1905317306518555
+    },
+    {
+      "element_id": 269,
+      "gameweek": 11,
+      "predicted_points": 0.39397236704826355
+    },
+    {
+      "element_id": 270,
+      "gameweek": 11,
+      "predicted_points": 0.0575624443590641
+    },
+    {
+      "element_id": 271,
+      "gameweek": 11,
+      "predicted_points": 0.9967470765113831
+    },
+    {
+      "element_id": 272,
+      "gameweek": 11,
+      "predicted_points": 0.10852019488811493
+    },
+    {
+      "element_id": 273,
+      "gameweek": 11,
+      "predicted_points": 0.027732742950320244
+    },
+    {
+      "element_id": 274,
+      "gameweek": 11,
+      "predicted_points": 0.019727200269699097
+    },
+    {
+      "element_id": 275,
+      "gameweek": 11,
+      "predicted_points": -0.005710870027542114
+    },
+    {
+      "element_id": 276,
+      "gameweek": 11,
+      "predicted_points": -0.005188055336475372
+    },
+    {
+      "element_id": 277,
+      "gameweek": 11,
+      "predicted_points": 1.8758156299591064
+    },
+    {
+      "element_id": 278,
+      "gameweek": 11,
+      "predicted_points": 0.007200300693511963
+    },
+    {
+      "element_id": 279,
+      "gameweek": 11,
+      "predicted_points": 2.5730624198913574
+    },
+    {
+      "element_id": 280,
+      "gameweek": 11,
+      "predicted_points": 2.104081630706787
+    },
+    {
+      "element_id": 281,
+      "gameweek": 11,
+      "predicted_points": 0.0047769322991371155
+    },
+    {
+      "element_id": 282,
+      "gameweek": 11,
+      "predicted_points": 1.497406244277954
+    },
+    {
+      "element_id": 283,
+      "gameweek": 11,
+      "predicted_points": 0.003589257597923279
+    },
+    {
+      "element_id": 284,
+      "gameweek": 11,
+      "predicted_points": 0.059774305671453476
+    },
+    {
+      "element_id": 285,
+      "gameweek": 11,
+      "predicted_points": 0.05948749557137489
+    },
+    {
+      "element_id": 286,
+      "gameweek": 11,
+      "predicted_points": 0.7554503083229065
+    },
+    {
+      "element_id": 287,
+      "gameweek": 11,
+      "predicted_points": 0.00972653180360794
+    },
+    {
+      "element_id": 288,
+      "gameweek": 11,
+      "predicted_points": 0.04958326742053032
+    },
+    {
+      "element_id": 289,
+      "gameweek": 11,
+      "predicted_points": 0.43262436985969543
+    },
+    {
+      "element_id": 290,
+      "gameweek": 11,
+      "predicted_points": 2.3261682987213135
+    },
+    {
+      "element_id": 291,
+      "gameweek": 11,
+      "predicted_points": 0.008036736398935318
+    },
+    {
+      "element_id": 292,
+      "gameweek": 11,
+      "predicted_points": 0.052990932017564774
+    },
+    {
+      "element_id": 293,
+      "gameweek": 11,
+      "predicted_points": 0.008204147219657898
+    },
+    {
+      "element_id": 294,
+      "gameweek": 11,
+      "predicted_points": 0.04481862857937813
+    },
+    {
+      "element_id": 295,
+      "gameweek": 11,
+      "predicted_points": 3.197136402130127
+    },
+    {
+      "element_id": 296,
+      "gameweek": 11,
+      "predicted_points": 0.009437710046768188
+    },
+    {
+      "element_id": 297,
+      "gameweek": 11,
+      "predicted_points": 0.0081101655960083
+    },
+    {
+      "element_id": 298,
+      "gameweek": 11,
+      "predicted_points": 0.004830367863178253
+    },
+    {
+      "element_id": 299,
+      "gameweek": 11,
+      "predicted_points": 0.0029089488089084625
+    },
+    {
+      "element_id": 300,
+      "gameweek": 11,
+      "predicted_points": 1.6430044174194336
+    },
+    {
+      "element_id": 301,
+      "gameweek": 11,
+      "predicted_points": 0.030620833858847618
+    },
+    {
+      "element_id": 302,
+      "gameweek": 11,
+      "predicted_points": 0.023497672751545906
+    },
+    {
+      "element_id": 303,
+      "gameweek": 11,
+      "predicted_points": 0.05734323710203171
+    },
+    {
+      "element_id": 304,
+      "gameweek": 11,
+      "predicted_points": 1.897580862045288
+    },
+    {
+      "element_id": 305,
+      "gameweek": 11,
+      "predicted_points": 1.9100388288497925
+    },
+    {
+      "element_id": 306,
+      "gameweek": 11,
+      "predicted_points": 0.08269494771957397
+    },
+    {
+      "element_id": 307,
+      "gameweek": 11,
+      "predicted_points": 0.004931256175041199
+    },
+    {
+      "element_id": 308,
+      "gameweek": 11,
+      "predicted_points": 0.055117733776569366
+    },
+    {
+      "element_id": 309,
+      "gameweek": 11,
+      "predicted_points": 0.05348026752471924
+    },
+    {
+      "element_id": 310,
+      "gameweek": 11,
+      "predicted_points": 0.6792377829551697
+    },
+    {
+      "element_id": 311,
+      "gameweek": 11,
+      "predicted_points": 0.008070562034845352
+    },
+    {
+      "element_id": 312,
+      "gameweek": 11,
+      "predicted_points": 0.033901602029800415
+    },
+    {
+      "element_id": 313,
+      "gameweek": 11,
+      "predicted_points": 2.3823838233947754
+    },
+    {
+      "element_id": 314,
+      "gameweek": 11,
+      "predicted_points": 0.007488518953323364
+    },
+    {
+      "element_id": 315,
+      "gameweek": 11,
+      "predicted_points": 1.433024287223816
+    },
+    {
+      "element_id": 316,
+      "gameweek": 11,
+      "predicted_points": 1.5419607162475586
+    },
+    {
+      "element_id": 317,
+      "gameweek": 11,
+      "predicted_points": 0.007252752780914307
+    },
+    {
+      "element_id": 318,
+      "gameweek": 11,
+      "predicted_points": 1.5889503955841064
+    },
+    {
+      "element_id": 319,
+      "gameweek": 11,
+      "predicted_points": 0.008129589259624481
+    },
+    {
+      "element_id": 320,
+      "gameweek": 11,
+      "predicted_points": 1.021777868270874
+    },
+    {
+      "element_id": 321,
+      "gameweek": 11,
+      "predicted_points": 0.09634648263454437
+    },
+    {
+      "element_id": 322,
+      "gameweek": 11,
+      "predicted_points": 0.006650112569332123
+    },
+    {
+      "element_id": 323,
+      "gameweek": 11,
+      "predicted_points": 0.05075650289654732
+    },
+    {
+      "element_id": 324,
+      "gameweek": 11,
+      "predicted_points": 0.043375421315431595
+    },
+    {
+      "element_id": 325,
+      "gameweek": 11,
+      "predicted_points": 0.0227690227329731
+    },
+    {
+      "element_id": 326,
+      "gameweek": 11,
+      "predicted_points": 0.00042623281478881836
+    },
+    {
+      "element_id": 327,
+      "gameweek": 11,
+      "predicted_points": 0.8756517171859741
+    },
+    {
+      "element_id": 328,
+      "gameweek": 11,
+      "predicted_points": 0.019793661311268806
+    },
+    {
+      "element_id": 329,
+      "gameweek": 11,
+      "predicted_points": 0.23667031526565552
+    },
+    {
+      "element_id": 330,
+      "gameweek": 11,
+      "predicted_points": 2.5450940132141113
+    },
+    {
+      "element_id": 331,
+      "gameweek": 11,
+      "predicted_points": 0.47201457619667053
+    },
+    {
+      "element_id": 332,
+      "gameweek": 11,
+      "predicted_points": 2.2228381633758545
+    },
+    {
+      "element_id": 333,
+      "gameweek": 11,
+      "predicted_points": 0.0067879632115364075
+    },
+    {
+      "element_id": 334,
+      "gameweek": 11,
+      "predicted_points": 2.67895245552063
+    },
+    {
+      "element_id": 335,
+      "gameweek": 11,
+      "predicted_points": 0.1389312595129013
+    },
+    {
+      "element_id": 336,
+      "gameweek": 11,
+      "predicted_points": 0.825654923915863
+    },
+    {
+      "element_id": 337,
+      "gameweek": 11,
+      "predicted_points": 1.0024994611740112
+    },
+    {
+      "element_id": 338,
+      "gameweek": 11,
+      "predicted_points": 2.468639850616455
+    },
+    {
+      "element_id": 339,
+      "gameweek": 11,
+      "predicted_points": 1.1694951057434082
+    },
+    {
+      "element_id": 340,
+      "gameweek": 11,
+      "predicted_points": 0.9401569962501526
+    },
+    {
+      "element_id": 341,
+      "gameweek": 11,
+      "predicted_points": 0.008277691900730133
+    },
+    {
+      "element_id": 342,
+      "gameweek": 11,
+      "predicted_points": 0.007848836481571198
+    },
+    {
+      "element_id": 343,
+      "gameweek": 11,
+      "predicted_points": 0.5332095623016357
+    },
+    {
+      "element_id": 344,
+      "gameweek": 11,
+      "predicted_points": 0.18158692121505737
+    },
+    {
+      "element_id": 345,
+      "gameweek": 11,
+      "predicted_points": 2.1234283447265625
+    },
+    {
+      "element_id": 346,
+      "gameweek": 11,
+      "predicted_points": 2.7304437160491943
+    },
+    {
+      "element_id": 347,
+      "gameweek": 11,
+      "predicted_points": 1.2610015869140625
+    },
+    {
+      "element_id": 348,
+      "gameweek": 11,
+      "predicted_points": 0.006724782288074493
+    },
+    {
+      "element_id": 349,
+      "gameweek": 11,
+      "predicted_points": 0.005623720586299896
+    },
+    {
+      "element_id": 350,
+      "gameweek": 11,
+      "predicted_points": 2.9761717319488525
+    },
+    {
+      "element_id": 351,
+      "gameweek": 11,
+      "predicted_points": 0.06501762568950653
+    },
+    {
+      "element_id": 352,
+      "gameweek": 11,
+      "predicted_points": 0.10211332142353058
+    },
+    {
+      "element_id": 353,
+      "gameweek": 11,
+      "predicted_points": -0.0003471300005912781
+    },
+    {
+      "element_id": 354,
+      "gameweek": 11,
+      "predicted_points": -0.0028252974152565002
+    },
+    {
+      "element_id": 355,
+      "gameweek": 11,
+      "predicted_points": 0.06539543718099594
+    },
+    {
+      "element_id": 356,
+      "gameweek": 11,
+      "predicted_points": 2.1099162101745605
+    },
+    {
+      "element_id": 357,
+      "gameweek": 11,
+      "predicted_points": 0.04712524637579918
+    },
+    {
+      "element_id": 358,
+      "gameweek": 11,
+      "predicted_points": 3.095064640045166
+    },
+    {
+      "element_id": 359,
+      "gameweek": 11,
+      "predicted_points": 0.6940017342567444
+    },
+    {
+      "element_id": 360,
+      "gameweek": 11,
+      "predicted_points": 0.01722739078104496
+    },
+    {
+      "element_id": 361,
+      "gameweek": 11,
+      "predicted_points": 0.21454539895057678
+    },
+    {
+      "element_id": 362,
+      "gameweek": 11,
+      "predicted_points": 3.173398733139038
+    },
+    {
+      "element_id": 363,
+      "gameweek": 11,
+      "predicted_points": 0.006800968199968338
+    },
+    {
+      "element_id": 364,
+      "gameweek": 11,
+      "predicted_points": 0.9015044569969177
+    },
+    {
+      "element_id": 365,
+      "gameweek": 11,
+      "predicted_points": 0.013969603925943375
+    },
+    {
+      "element_id": 366,
+      "gameweek": 11,
+      "predicted_points": 2.791334867477417
+    },
+    {
+      "element_id": 367,
+      "gameweek": 11,
+      "predicted_points": 3.166656970977783
+    },
+    {
+      "element_id": 368,
+      "gameweek": 11,
+      "predicted_points": 0.9569788575172424
+    },
+    {
+      "element_id": 369,
+      "gameweek": 11,
+      "predicted_points": 1.6561543941497803
+    },
+    {
+      "element_id": 370,
+      "gameweek": 11,
+      "predicted_points": 0.241961270570755
+    },
+    {
+      "element_id": 371,
+      "gameweek": 11,
+      "predicted_points": 0.27138593792915344
+    },
+    {
+      "element_id": 372,
+      "gameweek": 11,
+      "predicted_points": 2.898000717163086
+    },
+    {
+      "element_id": 373,
+      "gameweek": 11,
+      "predicted_points": 0.019100014120340347
+    },
+    {
+      "element_id": 374,
+      "gameweek": 11,
+      "predicted_points": 0.10460534691810608
+    },
+    {
+      "element_id": 375,
+      "gameweek": 11,
+      "predicted_points": 1.572432279586792
+    },
+    {
+      "element_id": 376,
+      "gameweek": 11,
+      "predicted_points": 0.011647593230009079
+    },
+    {
+      "element_id": 377,
+      "gameweek": 11,
+      "predicted_points": 1.7614660263061523
+    },
+    {
+      "element_id": 378,
+      "gameweek": 11,
+      "predicted_points": 0.13396894931793213
+    },
+    {
+      "element_id": 379,
+      "gameweek": 11,
+      "predicted_points": 3.660184860229492
+    },
+    {
+      "element_id": 380,
+      "gameweek": 11,
+      "predicted_points": 0.13821706175804138
+    },
+    {
+      "element_id": 381,
+      "gameweek": 11,
+      "predicted_points": 1.2106363773345947
+    },
+    {
+      "element_id": 382,
+      "gameweek": 11,
+      "predicted_points": 0.18204671144485474
+    },
+    {
+      "element_id": 383,
+      "gameweek": 11,
+      "predicted_points": 0.01850380375981331
+    },
+    {
+      "element_id": 384,
+      "gameweek": 11,
+      "predicted_points": 2.552889823913574
+    },
+    {
+      "element_id": 385,
+      "gameweek": 11,
+      "predicted_points": 2.666924476623535
+    },
+    {
+      "element_id": 386,
+      "gameweek": 11,
+      "predicted_points": 0.019981123507022858
+    },
+    {
+      "element_id": 387,
+      "gameweek": 11,
+      "predicted_points": 1.8209176063537598
+    },
+    {
+      "element_id": 388,
+      "gameweek": 11,
+      "predicted_points": 1.0888832807540894
+    },
+    {
+      "element_id": 389,
+      "gameweek": 11,
+      "predicted_points": 1.73328697681427
+    },
+    {
+      "element_id": 390,
+      "gameweek": 11,
+      "predicted_points": 2.752413749694824
+    },
+    {
+      "element_id": 391,
+      "gameweek": 11,
+      "predicted_points": 2.118729829788208
+    },
+    {
+      "element_id": 392,
+      "gameweek": 11,
+      "predicted_points": 0.17271733283996582
+    },
+    {
+      "element_id": 393,
+      "gameweek": 11,
+      "predicted_points": 2.4071645736694336
+    },
+    {
+      "element_id": 394,
+      "gameweek": 11,
+      "predicted_points": 0.012005340307950974
+    },
+    {
+      "element_id": 395,
+      "gameweek": 11,
+      "predicted_points": 0.290682315826416
+    },
+    {
+      "element_id": 396,
+      "gameweek": 11,
+      "predicted_points": 0.056653834879398346
+    },
+    {
+      "element_id": 397,
+      "gameweek": 11,
+      "predicted_points": 1.026293158531189
+    },
+    {
+      "element_id": 398,
+      "gameweek": 11,
+      "predicted_points": 1.8139338493347168
+    },
+    {
+      "element_id": 399,
+      "gameweek": 11,
+      "predicted_points": 2.4108002185821533
+    },
+    {
+      "element_id": 400,
+      "gameweek": 11,
+      "predicted_points": 3.1239590644836426
+    },
+    {
+      "element_id": 401,
+      "gameweek": 11,
+      "predicted_points": 2.6916067600250244
+    },
+    {
+      "element_id": 402,
+      "gameweek": 11,
+      "predicted_points": 0.025916269049048424
+    },
+    {
+      "element_id": 403,
+      "gameweek": 11,
+      "predicted_points": 0.07143952697515488
+    },
+    {
+      "element_id": 404,
+      "gameweek": 11,
+      "predicted_points": 0.021094828844070435
+    },
+    {
+      "element_id": 405,
+      "gameweek": 11,
+      "predicted_points": 2.18513822555542
+    },
+    {
+      "element_id": 406,
+      "gameweek": 11,
+      "predicted_points": 0.3165084421634674
+    },
+    {
+      "element_id": 407,
+      "gameweek": 11,
+      "predicted_points": 0.008649006485939026
+    },
+    {
+      "element_id": 408,
+      "gameweek": 11,
+      "predicted_points": 0.00928441435098648
+    },
+    {
+      "element_id": 409,
+      "gameweek": 11,
+      "predicted_points": 0.007461104542016983
+    },
+    {
+      "element_id": 410,
+      "gameweek": 11,
+      "predicted_points": 0.008563913404941559
+    },
+    {
+      "element_id": 411,
+      "gameweek": 11,
+      "predicted_points": 7.756457328796387
+    },
+    {
+      "element_id": 412,
+      "gameweek": 11,
+      "predicted_points": 1.9446864128112793
+    },
+    {
+      "element_id": 413,
+      "gameweek": 11,
+      "predicted_points": -0.001433398574590683
+    },
+    {
+      "element_id": 414,
+      "gameweek": 11,
+      "predicted_points": 0.021700479090213776
+    },
+    {
+      "element_id": 415,
+      "gameweek": 11,
+      "predicted_points": 0.13437750935554504
+    },
+    {
+      "element_id": 416,
+      "gameweek": 11,
+      "predicted_points": 0.0628127008676529
+    },
+    {
+      "element_id": 417,
+      "gameweek": 11,
+      "predicted_points": 2.203352451324463
+    },
+    {
+      "element_id": 418,
+      "gameweek": 11,
+      "predicted_points": 0.8453804850578308
+    },
+    {
+      "element_id": 419,
+      "gameweek": 11,
+      "predicted_points": 1.1706516742706299
+    },
+    {
+      "element_id": 420,
+      "gameweek": 11,
+      "predicted_points": 2.20743989944458
+    },
+    {
+      "element_id": 421,
+      "gameweek": 11,
+      "predicted_points": 1.0265250205993652
+    },
+    {
+      "element_id": 422,
+      "gameweek": 11,
+      "predicted_points": 0.809116542339325
+    },
+    {
+      "element_id": 423,
+      "gameweek": 11,
+      "predicted_points": 0.02111605554819107
+    },
+    {
+      "element_id": 424,
+      "gameweek": 11,
+      "predicted_points": 0.05438258871436119
+    },
+    {
+      "element_id": 425,
+      "gameweek": 11,
+      "predicted_points": 0.004863336682319641
+    },
+    {
+      "element_id": 426,
+      "gameweek": 11,
+      "predicted_points": 2.0109975337982178
+    },
+    {
+      "element_id": 427,
+      "gameweek": 11,
+      "predicted_points": 3.6069023609161377
+    },
+    {
+      "element_id": 428,
+      "gameweek": 11,
+      "predicted_points": 2.690138339996338
+    },
+    {
+      "element_id": 429,
+      "gameweek": 11,
+      "predicted_points": 0.16689114272594452
+    },
+    {
+      "element_id": 430,
+      "gameweek": 11,
+      "predicted_points": 1.4155031442642212
+    },
+    {
+      "element_id": 431,
+      "gameweek": 11,
+      "predicted_points": 2.4857635498046875
+    },
+    {
+      "element_id": 432,
+      "gameweek": 11,
+      "predicted_points": 1.4466928243637085
+    },
+    {
+      "element_id": 433,
+      "gameweek": 11,
+      "predicted_points": 0.01368606835603714
+    },
+    {
+      "element_id": 434,
+      "gameweek": 11,
+      "predicted_points": 0.03588428348302841
+    },
+    {
+      "element_id": 435,
+      "gameweek": 11,
+      "predicted_points": 0.5378710031509399
+    },
+    {
+      "element_id": 436,
+      "gameweek": 11,
+      "predicted_points": 0.009613730013370514
+    },
+    {
+      "element_id": 437,
+      "gameweek": 11,
+      "predicted_points": 0.03775431960821152
+    },
+    {
+      "element_id": 438,
+      "gameweek": 11,
+      "predicted_points": 0.039691824465990067
+    },
+    {
+      "element_id": 439,
+      "gameweek": 11,
+      "predicted_points": 0.09909304976463318
+    },
+    {
+      "element_id": 440,
+      "gameweek": 11,
+      "predicted_points": 0.8467350006103516
+    },
+    {
+      "element_id": 441,
+      "gameweek": 11,
+      "predicted_points": 0.00775967538356781
+    },
+    {
+      "element_id": 442,
+      "gameweek": 11,
+      "predicted_points": 0.04420659318566322
+    },
+    {
+      "element_id": 443,
+      "gameweek": 11,
+      "predicted_points": 0.02021152898669243
+    },
+    {
+      "element_id": 444,
+      "gameweek": 11,
+      "predicted_points": -0.00016289949417114258
+    },
+    {
+      "element_id": 445,
+      "gameweek": 11,
+      "predicted_points": 1.0890262126922607
+    },
+    {
+      "element_id": 446,
+      "gameweek": 11,
+      "predicted_points": 1.5476939678192139
+    },
+    {
+      "element_id": 447,
+      "gameweek": 11,
+      "predicted_points": 0.3303326368331909
+    },
+    {
+      "element_id": 448,
+      "gameweek": 11,
+      "predicted_points": 2.0545217990875244
+    },
+    {
+      "element_id": 449,
+      "gameweek": 11,
+      "predicted_points": 2.3373515605926514
+    },
+    {
+      "element_id": 450,
+      "gameweek": 11,
+      "predicted_points": 0.06345358490943909
+    },
+    {
+      "element_id": 451,
+      "gameweek": 11,
+      "predicted_points": 0.004993177950382233
+    },
+    {
+      "element_id": 452,
+      "gameweek": 11,
+      "predicted_points": 2.1996116638183594
+    },
+    {
+      "element_id": 453,
+      "gameweek": 11,
+      "predicted_points": 2.381995916366577
+    },
+    {
+      "element_id": 454,
+      "gameweek": 11,
+      "predicted_points": 1.6687111854553223
+    },
+    {
+      "element_id": 455,
+      "gameweek": 11,
+      "predicted_points": 2.8147614002227783
+    },
+    {
+      "element_id": 456,
+      "gameweek": 11,
+      "predicted_points": 0.4941638112068176
+    },
+    {
+      "element_id": 457,
+      "gameweek": 11,
+      "predicted_points": 1.6843711137771606
+    },
+    {
+      "element_id": 458,
+      "gameweek": 11,
+      "predicted_points": 0.39241841435432434
+    },
+    {
+      "element_id": 459,
+      "gameweek": 11,
+      "predicted_points": 0.8400036692619324
+    },
+    {
+      "element_id": 460,
+      "gameweek": 11,
+      "predicted_points": 1.7130999565124512
+    },
+    {
+      "element_id": 461,
+      "gameweek": 11,
+      "predicted_points": 0.9382217526435852
+    },
+    {
+      "element_id": 462,
+      "gameweek": 11,
+      "predicted_points": 1.1523486375808716
+    },
+    {
+      "element_id": 463,
+      "gameweek": 11,
+      "predicted_points": 0.018649183213710785
+    },
+    {
+      "element_id": 464,
+      "gameweek": 11,
+      "predicted_points": 2.3955211639404297
+    },
+    {
+      "element_id": 465,
+      "gameweek": 11,
+      "predicted_points": 1.927816390991211
+    },
+    {
+      "element_id": 466,
+      "gameweek": 11,
+      "predicted_points": 0.006077021360397339
+    },
+    {
+      "element_id": 467,
+      "gameweek": 11,
+      "predicted_points": 1.5709514617919922
+    },
+    {
+      "element_id": 468,
+      "gameweek": 11,
+      "predicted_points": 0.022341599687933922
+    },
+    {
+      "element_id": 469,
+      "gameweek": 11,
+      "predicted_points": 0.8115261197090149
+    },
+    {
+      "element_id": 470,
+      "gameweek": 11,
+      "predicted_points": 0.011724639683961868
+    },
+    {
+      "element_id": 471,
+      "gameweek": 11,
+      "predicted_points": 1.474177360534668
+    },
+    {
+      "element_id": 472,
+      "gameweek": 11,
+      "predicted_points": 1.942757248878479
+    },
+    {
+      "element_id": 473,
+      "gameweek": 11,
+      "predicted_points": 0.2150726616382599
+    },
+    {
+      "element_id": 474,
+      "gameweek": 11,
+      "predicted_points": 1.2467246055603027
+    },
+    {
+      "element_id": 475,
+      "gameweek": 11,
+      "predicted_points": 0.009662367403507233
+    },
+    {
+      "element_id": 476,
+      "gameweek": 11,
+      "predicted_points": 0.04915126413106918
+    },
+    {
+      "element_id": 477,
+      "gameweek": 11,
+      "predicted_points": 0.007364869117736816
+    },
+    {
+      "element_id": 478,
+      "gameweek": 11,
+      "predicted_points": 0.17575418949127197
+    },
+    {
+      "element_id": 479,
+      "gameweek": 11,
+      "predicted_points": 0.007031183689832687
+    },
+    {
+      "element_id": 480,
+      "gameweek": 11,
+      "predicted_points": 2.2599499225616455
+    },
+    {
+      "element_id": 481,
+      "gameweek": 11,
+      "predicted_points": 2.922407865524292
+    },
+    {
+      "element_id": 482,
+      "gameweek": 11,
+      "predicted_points": 0.6101073026657104
+    },
+    {
+      "element_id": 483,
+      "gameweek": 11,
+      "predicted_points": 1.395876407623291
+    },
+    {
+      "element_id": 484,
+      "gameweek": 11,
+      "predicted_points": 0.014254655689001083
+    },
+    {
+      "element_id": 485,
+      "gameweek": 11,
+      "predicted_points": 0.012893058359622955
+    },
+    {
+      "element_id": 486,
+      "gameweek": 11,
+      "predicted_points": 2.3956427574157715
+    },
+    {
+      "element_id": 487,
+      "gameweek": 11,
+      "predicted_points": 0.01475614681839943
+    },
+    {
+      "element_id": 488,
+      "gameweek": 11,
+      "predicted_points": 0.247639000415802
+    },
+    {
+      "element_id": 489,
+      "gameweek": 11,
+      "predicted_points": 0.6658725142478943
+    },
+    {
+      "element_id": 490,
+      "gameweek": 11,
+      "predicted_points": 0.8858283162117004
+    },
+    {
+      "element_id": 491,
+      "gameweek": 11,
+      "predicted_points": 0.41260191798210144
+    },
+    {
+      "element_id": 492,
+      "gameweek": 11,
+      "predicted_points": 2.3223114013671875
+    },
+    {
+      "element_id": 493,
+      "gameweek": 11,
+      "predicted_points": 0.4100782573223114
+    },
+    {
+      "element_id": 494,
+      "gameweek": 11,
+      "predicted_points": 0.0007830150425434113
+    },
+    {
+      "element_id": 495,
+      "gameweek": 11,
+      "predicted_points": 0.06804206222295761
+    },
+    {
+      "element_id": 496,
+      "gameweek": 11,
+      "predicted_points": 2.904374361038208
+    },
+    {
+      "element_id": 497,
+      "gameweek": 11,
+      "predicted_points": 0.34193921089172363
+    },
+    {
+      "element_id": 498,
+      "gameweek": 11,
+      "predicted_points": 1.0092726945877075
+    },
+    {
+      "element_id": 499,
+      "gameweek": 11,
+      "predicted_points": 1.536092758178711
+    },
+    {
+      "element_id": 500,
+      "gameweek": 11,
+      "predicted_points": 0.01703968271613121
+    },
+    {
+      "element_id": 501,
+      "gameweek": 11,
+      "predicted_points": 0.23804506659507751
+    },
+    {
+      "element_id": 502,
+      "gameweek": 11,
+      "predicted_points": 2.2131402492523193
+    },
+    {
+      "element_id": 503,
+      "gameweek": 11,
+      "predicted_points": 2.798999309539795
+    },
+    {
+      "element_id": 504,
+      "gameweek": 11,
+      "predicted_points": 2.667123794555664
+    },
+    {
+      "element_id": 505,
+      "gameweek": 11,
+      "predicted_points": 0.014246057718992233
+    },
+    {
+      "element_id": 506,
+      "gameweek": 11,
+      "predicted_points": 0.8215469121932983
+    },
+    {
+      "element_id": 507,
+      "gameweek": 11,
+      "predicted_points": 0.01061643660068512
+    },
+    {
+      "element_id": 508,
+      "gameweek": 11,
+      "predicted_points": 0.8202657103538513
+    },
+    {
+      "element_id": 509,
+      "gameweek": 11,
+      "predicted_points": 0.12260250747203827
+    },
+    {
+      "element_id": 510,
+      "gameweek": 11,
+      "predicted_points": 0.1385611593723297
+    },
+    {
+      "element_id": 511,
+      "gameweek": 11,
+      "predicted_points": 0.009292982518672943
+    },
+    {
+      "element_id": 512,
+      "gameweek": 11,
+      "predicted_points": 2.8236565589904785
+    },
+    {
+      "element_id": 513,
+      "gameweek": 11,
+      "predicted_points": 0.028641268610954285
+    },
+    {
+      "element_id": 514,
+      "gameweek": 11,
+      "predicted_points": 0.5389618277549744
+    },
+    {
+      "element_id": 515,
+      "gameweek": 11,
+      "predicted_points": 1.1497797966003418
+    },
+    {
+      "element_id": 516,
+      "gameweek": 11,
+      "predicted_points": 0.791792631149292
+    },
+    {
+      "element_id": 517,
+      "gameweek": 11,
+      "predicted_points": 0.01989305019378662
+    },
+    {
+      "element_id": 518,
+      "gameweek": 11,
+      "predicted_points": 0.012643717229366302
+    },
+    {
+      "element_id": 519,
+      "gameweek": 11,
+      "predicted_points": 1.5610506534576416
+    },
+    {
+      "element_id": 520,
+      "gameweek": 11,
+      "predicted_points": 0.02130342833697796
+    },
+    {
+      "element_id": 521,
+      "gameweek": 11,
+      "predicted_points": 1.5210145711898804
+    },
+    {
+      "element_id": 522,
+      "gameweek": 11,
+      "predicted_points": 2.046337127685547
+    },
+    {
+      "element_id": 523,
+      "gameweek": 11,
+      "predicted_points": 0.013093061745166779
+    },
+    {
+      "element_id": 524,
+      "gameweek": 11,
+      "predicted_points": 0.1322903037071228
+    },
+    {
+      "element_id": 525,
+      "gameweek": 11,
+      "predicted_points": 2.477257013320923
+    },
+    {
+      "element_id": 526,
+      "gameweek": 11,
+      "predicted_points": 2.8750014305114746
+    },
+    {
+      "element_id": 527,
+      "gameweek": 11,
+      "predicted_points": 0.025385376065969467
+    },
+    {
+      "element_id": 528,
+      "gameweek": 11,
+      "predicted_points": 0.009864941239356995
+    },
+    {
+      "element_id": 529,
+      "gameweek": 11,
+      "predicted_points": 2.5751099586486816
+    },
+    {
+      "element_id": 530,
+      "gameweek": 11,
+      "predicted_points": 0.0003004595637321472
+    },
+    {
+      "element_id": 531,
+      "gameweek": 11,
+      "predicted_points": 0.025845695286989212
+    },
+    {
+      "element_id": 532,
+      "gameweek": 11,
+      "predicted_points": 0.020718824118375778
+    },
+    {
+      "element_id": 533,
+      "gameweek": 11,
+      "predicted_points": 1.3608767986297607
+    },
+    {
+      "element_id": 534,
+      "gameweek": 11,
+      "predicted_points": 2.2800421714782715
+    },
+    {
+      "element_id": 535,
+      "gameweek": 11,
+      "predicted_points": 0.8817903995513916
+    },
+    {
+      "element_id": 536,
+      "gameweek": 11,
+      "predicted_points": 2.256495714187622
+    },
+    {
+      "element_id": 537,
+      "gameweek": 11,
+      "predicted_points": 0.0104149729013443
+    },
+    {
+      "element_id": 538,
+      "gameweek": 11,
+      "predicted_points": 0.008583396673202515
+    },
+    {
+      "element_id": 539,
+      "gameweek": 11,
+      "predicted_points": 2.146390438079834
+    },
+    {
+      "element_id": 540,
+      "gameweek": 11,
+      "predicted_points": 0.010167047381401062
+    },
+    {
+      "element_id": 541,
+      "gameweek": 11,
+      "predicted_points": 0.855372428894043
+    },
+    {
+      "element_id": 542,
+      "gameweek": 11,
+      "predicted_points": 2.5050392150878906
+    },
+    {
+      "element_id": 543,
+      "gameweek": 11,
+      "predicted_points": 0.0295543409883976
+    },
+    {
+      "element_id": 544,
+      "gameweek": 11,
+      "predicted_points": 0.33894991874694824
+    },
+    {
+      "element_id": 545,
+      "gameweek": 11,
+      "predicted_points": 2.336757183074951
+    },
+    {
+      "element_id": 546,
+      "gameweek": 11,
+      "predicted_points": 0.010460592806339264
+    },
+    {
+      "element_id": 547,
+      "gameweek": 11,
+      "predicted_points": 0.010948959738016129
+    },
+    {
+      "element_id": 548,
+      "gameweek": 11,
+      "predicted_points": 1.1961102485656738
+    },
+    {
+      "element_id": 549,
+      "gameweek": 11,
+      "predicted_points": 1.2238430976867676
+    },
+    {
+      "element_id": 550,
+      "gameweek": 11,
+      "predicted_points": 0.05035974085330963
+    },
+    {
+      "element_id": 551,
+      "gameweek": 11,
+      "predicted_points": 1.195523738861084
+    },
+    {
+      "element_id": 552,
+      "gameweek": 11,
+      "predicted_points": 0.6310698390007019
+    },
+    {
+      "element_id": 553,
+      "gameweek": 11,
+      "predicted_points": 0.9524258971214294
+    },
+    {
+      "element_id": 554,
+      "gameweek": 11,
+      "predicted_points": -0.0014032348990440369
+    },
+    {
+      "element_id": 555,
+      "gameweek": 11,
+      "predicted_points": 0.03832203894853592
+    },
+    {
+      "element_id": 556,
+      "gameweek": 11,
+      "predicted_points": 0.009730890393257141
+    },
+    {
+      "element_id": 557,
+      "gameweek": 11,
+      "predicted_points": 1.7949470281600952
+    },
+    {
+      "element_id": 558,
+      "gameweek": 11,
+      "predicted_points": 0.5252705216407776
+    },
+    {
+      "element_id": 559,
+      "gameweek": 11,
+      "predicted_points": 0.06344510614871979
+    },
+    {
+      "element_id": 560,
+      "gameweek": 11,
+      "predicted_points": 2.033769130706787
+    },
+    {
+      "element_id": 561,
+      "gameweek": 11,
+      "predicted_points": 0.0575520284473896
+    },
+    {
+      "element_id": 562,
+      "gameweek": 11,
+      "predicted_points": 1.1914249658584595
+    },
+    {
+      "element_id": 563,
+      "gameweek": 11,
+      "predicted_points": 0.044524259865283966
+    },
+    {
+      "element_id": 564,
+      "gameweek": 11,
+      "predicted_points": 0.02678324282169342
+    },
+    {
+      "element_id": 565,
+      "gameweek": 11,
+      "predicted_points": 2.3127946853637695
+    },
+    {
+      "element_id": 566,
+      "gameweek": 11,
+      "predicted_points": 2.751277208328247
+    },
+    {
+      "element_id": 567,
+      "gameweek": 11,
+      "predicted_points": 2.1233458518981934
+    },
+    {
+      "element_id": 568,
+      "gameweek": 11,
+      "predicted_points": 0.7670655846595764
+    },
+    {
+      "element_id": 569,
+      "gameweek": 11,
+      "predicted_points": 2.983910083770752
+    },
+    {
+      "element_id": 570,
+      "gameweek": 11,
+      "predicted_points": 1.1511929035186768
+    },
+    {
+      "element_id": 571,
+      "gameweek": 11,
+      "predicted_points": 1.707740068435669
+    },
+    {
+      "element_id": 572,
+      "gameweek": 11,
+      "predicted_points": 1.7709674835205078
+    },
+    {
+      "element_id": 573,
+      "gameweek": 11,
+      "predicted_points": 0.013013351708650589
+    },
+    {
+      "element_id": 574,
+      "gameweek": 11,
+      "predicted_points": 0.05762138217687607
+    },
+    {
+      "element_id": 575,
+      "gameweek": 11,
+      "predicted_points": 2.8506903648376465
+    },
+    {
+      "element_id": 576,
+      "gameweek": 11,
+      "predicted_points": 1.580771803855896
+    },
+    {
+      "element_id": 577,
+      "gameweek": 11,
+      "predicted_points": 0.012205779552459717
+    },
+    {
+      "element_id": 578,
+      "gameweek": 11,
+      "predicted_points": 0.017239246517419815
+    },
+    {
+      "element_id": 579,
+      "gameweek": 11,
+      "predicted_points": 3.038365364074707
+    },
+    {
+      "element_id": 580,
+      "gameweek": 11,
+      "predicted_points": 2.1156363487243652
+    },
+    {
+      "element_id": 581,
+      "gameweek": 11,
+      "predicted_points": 0.19177067279815674
+    },
+    {
+      "element_id": 582,
+      "gameweek": 11,
+      "predicted_points": 0.8290728330612183
+    },
+    {
+      "element_id": 583,
+      "gameweek": 11,
+      "predicted_points": 1.13412606716156
+    },
+    {
+      "element_id": 584,
+      "gameweek": 11,
+      "predicted_points": 0.9909906387329102
+    },
+    {
+      "element_id": 585,
+      "gameweek": 11,
+      "predicted_points": 1.1004091501235962
+    },
+    {
+      "element_id": 586,
+      "gameweek": 11,
+      "predicted_points": 0.5006116032600403
+    },
+    {
+      "element_id": 587,
+      "gameweek": 11,
+      "predicted_points": 0.02450265921652317
+    },
+    {
+      "element_id": 588,
+      "gameweek": 11,
+      "predicted_points": 1.371873378753662
+    },
+    {
+      "element_id": 589,
+      "gameweek": 11,
+      "predicted_points": 0.44448235630989075
+    },
+    {
+      "element_id": 590,
+      "gameweek": 11,
+      "predicted_points": 0.02324036695063114
+    },
+    {
+      "element_id": 591,
+      "gameweek": 11,
+      "predicted_points": 1.9782705307006836
+    },
+    {
+      "element_id": 592,
+      "gameweek": 11,
+      "predicted_points": 1.7439537048339844
+    },
+    {
+      "element_id": 593,
+      "gameweek": 11,
+      "predicted_points": 1.996028184890747
+    },
+    {
+      "element_id": 594,
+      "gameweek": 11,
+      "predicted_points": 0.35355237126350403
+    },
+    {
+      "element_id": 595,
+      "gameweek": 11,
+      "predicted_points": 0.04162990301847458
+    },
+    {
+      "element_id": 596,
+      "gameweek": 11,
+      "predicted_points": 0.012303158640861511
+    },
+    {
+      "element_id": 597,
+      "gameweek": 11,
+      "predicted_points": 2.561384677886963
+    },
+    {
+      "element_id": 598,
+      "gameweek": 11,
+      "predicted_points": 1.4611444473266602
+    },
+    {
+      "element_id": 599,
+      "gameweek": 11,
+      "predicted_points": 1.7737457752227783
+    },
+    {
+      "element_id": 600,
+      "gameweek": 11,
+      "predicted_points": 0.04222483187913895
+    },
+    {
+      "element_id": 601,
+      "gameweek": 11,
+      "predicted_points": 0.7698810696601868
+    },
+    {
+      "element_id": 602,
+      "gameweek": 11,
+      "predicted_points": 0.005310550332069397
+    },
+    {
+      "element_id": 603,
+      "gameweek": 11,
+      "predicted_points": 0.052307453006505966
+    },
+    {
+      "element_id": 604,
+      "gameweek": 11,
+      "predicted_points": 0.04062160849571228
+    },
+    {
+      "element_id": 605,
+      "gameweek": 11,
+      "predicted_points": 1.0665708780288696
+    },
+    {
+      "element_id": 606,
+      "gameweek": 11,
+      "predicted_points": 0.07586079835891724
+    },
+    {
+      "element_id": 607,
+      "gameweek": 11,
+      "predicted_points": 0.005962014198303223
+    },
+    {
+      "element_id": 608,
+      "gameweek": 11,
+      "predicted_points": 0.08028846979141235
+    },
+    {
+      "element_id": 609,
+      "gameweek": 11,
+      "predicted_points": 0.00642823800444603
+    },
+    {
+      "element_id": 610,
+      "gameweek": 11,
+      "predicted_points": 0.004905253648757935
+    },
+    {
+      "element_id": 611,
+      "gameweek": 11,
+      "predicted_points": 0.030950825661420822
+    },
+    {
+      "element_id": 612,
+      "gameweek": 11,
+      "predicted_points": 0.07578454911708832
+    },
+    {
+      "element_id": 613,
+      "gameweek": 11,
+      "predicted_points": 0.643687903881073
+    },
+    {
+      "element_id": 614,
+      "gameweek": 11,
+      "predicted_points": 0.038977377116680145
+    },
+    {
+      "element_id": 615,
+      "gameweek": 11,
+      "predicted_points": 0.021821582689881325
+    },
+    {
+      "element_id": 616,
+      "gameweek": 11,
+      "predicted_points": 0.929250955581665
+    },
+    {
+      "element_id": 617,
+      "gameweek": 11,
+      "predicted_points": 1.2569911479949951
+    },
+    {
+      "element_id": 618,
+      "gameweek": 11,
+      "predicted_points": 1.6018712520599365
+    },
+    {
+      "element_id": 619,
+      "gameweek": 11,
+      "predicted_points": 2.155240297317505
+    },
+    {
+      "element_id": 620,
+      "gameweek": 11,
+      "predicted_points": 0.8531116843223572
+    },
+    {
+      "element_id": 621,
+      "gameweek": 11,
+      "predicted_points": 0.17298045754432678
+    },
+    {
+      "element_id": 622,
+      "gameweek": 11,
+      "predicted_points": 0.07330237329006195
+    },
+    {
+      "element_id": 623,
+      "gameweek": 11,
+      "predicted_points": 0.12407142668962479
+    },
+    {
+      "element_id": 624,
+      "gameweek": 11,
+      "predicted_points": 0.00844942033290863
+    },
+    {
+      "element_id": 625,
+      "gameweek": 11,
+      "predicted_points": 0.023351235315203667
+    },
+    {
+      "element_id": 626,
+      "gameweek": 11,
+      "predicted_points": 0.06094905734062195
+    },
+    {
+      "element_id": 627,
+      "gameweek": 11,
+      "predicted_points": 3.506406784057617
+    },
+    {
+      "element_id": 628,
+      "gameweek": 11,
+      "predicted_points": 0.8897232413291931
+    },
+    {
+      "element_id": 629,
+      "gameweek": 11,
+      "predicted_points": 0.026338988915085793
+    },
+    {
+      "element_id": 630,
+      "gameweek": 11,
+      "predicted_points": 0.46134182810783386
+    },
+    {
+      "element_id": 631,
+      "gameweek": 11,
+      "predicted_points": 1.6304539442062378
+    },
+    {
+      "element_id": 632,
+      "gameweek": 11,
+      "predicted_points": 0.007764626294374466
+    },
+    {
+      "element_id": 633,
+      "gameweek": 11,
+      "predicted_points": 0.10063210129737854
+    },
+    {
+      "element_id": 634,
+      "gameweek": 11,
+      "predicted_points": 0.9793379306793213
+    },
+    {
+      "element_id": 635,
+      "gameweek": 11,
+      "predicted_points": 0.7907356023788452
+    },
+    {
+      "element_id": 636,
+      "gameweek": 11,
+      "predicted_points": 0.07078880071640015
+    },
+    {
+      "element_id": 637,
+      "gameweek": 11,
+      "predicted_points": 0.47697022557258606
+    },
+    {
+      "element_id": 638,
+      "gameweek": 11,
+      "predicted_points": 0.9796402454376221
+    },
+    {
+      "element_id": 639,
+      "gameweek": 11,
+      "predicted_points": 0.39019373059272766
+    },
+    {
+      "element_id": 640,
+      "gameweek": 11,
+      "predicted_points": 1.0736547708511353
+    },
+    {
+      "element_id": 641,
+      "gameweek": 11,
+      "predicted_points": 0.1490105390548706
+    },
+    {
+      "element_id": 642,
+      "gameweek": 11,
+      "predicted_points": 0.4572811722755432
+    },
+    {
+      "element_id": 643,
+      "gameweek": 11,
+      "predicted_points": 0.10770580917596817
+    },
+    {
+      "element_id": 644,
+      "gameweek": 11,
+      "predicted_points": 0.5005262494087219
+    },
+    {
+      "element_id": 645,
+      "gameweek": 11,
+      "predicted_points": 0.242121160030365
+    },
+    {
+      "element_id": 646,
+      "gameweek": 11,
+      "predicted_points": 0.4222674071788788
+    },
+    {
+      "element_id": 647,
+      "gameweek": 11,
+      "predicted_points": 1.115645408630371
+    },
+    {
+      "element_id": 648,
+      "gameweek": 11,
+      "predicted_points": 0.29256704449653625
+    },
+    {
+      "element_id": 649,
+      "gameweek": 11,
+      "predicted_points": 0.5827006697654724
+    },
+    {
+      "element_id": 650,
+      "gameweek": 11,
+      "predicted_points": 2.0939362049102783
+    },
+    {
+      "element_id": 651,
+      "gameweek": 11,
+      "predicted_points": 0.09357669204473495
+    },
+    {
+      "element_id": 652,
+      "gameweek": 11,
+      "predicted_points": 0.019435493275523186
+    },
+    {
+      "element_id": 653,
+      "gameweek": 11,
+      "predicted_points": 0.034213002771139145
+    },
+    {
+      "element_id": 654,
+      "gameweek": 11,
+      "predicted_points": 0.039634816348552704
+    },
+    {
+      "element_id": 655,
+      "gameweek": 11,
+      "predicted_points": 1.287536859512329
+    },
+    {
+      "element_id": 656,
+      "gameweek": 11,
+      "predicted_points": 2.1351592540740967
+    },
+    {
+      "element_id": 657,
+      "gameweek": 11,
+      "predicted_points": 0.034936487674713135
+    },
+    {
+      "element_id": 658,
+      "gameweek": 11,
+      "predicted_points": 0.03572759032249451
+    },
+    {
+      "element_id": 659,
+      "gameweek": 11,
+      "predicted_points": 0.042868368327617645
+    },
+    {
+      "element_id": 660,
+      "gameweek": 11,
+      "predicted_points": 0.0559547021985054
+    },
+    {
+      "element_id": 661,
+      "gameweek": 11,
+      "predicted_points": 0.02192814275622368
+    },
+    {
+      "element_id": 662,
+      "gameweek": 11,
+      "predicted_points": 0.037920501083135605
+    },
+    {
+      "element_id": 663,
+      "gameweek": 11,
+      "predicted_points": 0.040219973772764206
+    },
+    {
+      "element_id": 664,
+      "gameweek": 11,
+      "predicted_points": 0.08493643999099731
+    },
+    {
+      "element_id": 665,
+      "gameweek": 11,
+      "predicted_points": 0.03569580242037773
+    },
+    {
+      "element_id": 666,
+      "gameweek": 11,
+      "predicted_points": 0.03658473491668701
+    },
+    {
+      "element_id": 667,
+      "gameweek": 11,
+      "predicted_points": 0.03176601976156235
+    },
+    {
+      "element_id": 668,
+      "gameweek": 11,
+      "predicted_points": 0.12314891070127487
+    },
+    {
+      "element_id": 669,
+      "gameweek": 11,
+      "predicted_points": 0.025166016072034836
+    },
+    {
+      "element_id": 670,
+      "gameweek": 11,
+      "predicted_points": 0.2327035665512085
+    },
+    {
+      "element_id": 671,
+      "gameweek": 11,
+      "predicted_points": 0.013403812423348427
+    },
+    {
+      "element_id": 672,
+      "gameweek": 11,
+      "predicted_points": 0.0397179089486599
+    }
+  ],
+  "deadline": "2026-11-21T11:00:00+00:00"
+}

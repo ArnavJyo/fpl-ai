@@ -11,6 +11,8 @@ fpl_api:
 
 paths:
   raw_data_dir: "data/raw"
+  past_seasons_dir: "data/raw/past_seasons"
+  past_features_file: "data/past_features.parquet"
   history_file: "data/history.parquet"
   players_file: "data/players.parquet"
   teams_file: "data/teams.parquet"
@@ -86,6 +88,23 @@ features:
   categorical:
     - position
   target: total_points
+  # Optional feature groups. Each was scored after GW10 by predicting GW5-10
+  # one week at a time from all earlier weeks; none lowered error and own-club
+  # form raised it for the MLP, so they stay off. Re-test as history grows:
+  # season_to_date is identical to the 5-week window until GW7.
+  team_form: false        # own club's recent goals/xG for and against
+  prior_season: false     # last season's minutes and per-90 rates
+  season_to_date: false   # an extra window over every earlier gameweek
+  per90_stats: []         # minute-weighted rates, e.g. [expected_goal_involvements]
+
+# Finished seasons add training rows; the FPL API only serves this season.
+# Scored after GW10 on GW5-10: one past season cut the error on regular
+# starters for every model tried, and three were at least as good. Files are
+# downloaded once to past_seasons_dir. Use an empty list to train on this
+# season alone. Never list the season in progress.
+past_seasons:
+  base_url: "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data"
+  seasons: ["2023-24", "2024-25", "2025-26"]
 
 model:
   type: mlp
@@ -95,7 +114,9 @@ model:
   batch_size: 64
   epochs: 100
   early_stopping_patience: 10
-  loss: huber
+  # mse predicts the average score, which the squad optimiser adds up. huber
+  # leans to the typical score and ran about 0.5 points low on GW7-10.
+  loss: mse
   huber_delta: 1.0
   weight_decay: 0.0001
   seed: 42
@@ -133,7 +154,9 @@ automation:
   allow_experimental: true
   deadline_buffer_seconds: 300
   max_forecast_age_hours: 6
-  scheduled_apply_window_minutes: 120
+  # GitHub starts the half-hourly schedule only every 5-11 hours in practice,
+  # and a 2-hour window missed GW11 entirely. Receipts stop a second apply.
+  scheduled_apply_window_minutes: 720
   allowed_chips: [wildcard, freehit, bboost, 3xc]
   # Minimum marginal GW points to justify spending a scarce chip. These are
   # configurable heuristics, not a learned multi-gameweek chip strategy.

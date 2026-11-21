@@ -18,7 +18,7 @@ from torch.utils.data import DataLoader, TensorDataset
 from src.common import PROJECT_ROOT, ensure_parent, load_config
 from src.features.preparation import FeaturePreprocessor
 from src.models.baseline import baseline_predictions, regression_metrics
-from src.models.data import KEY, load_feature_dataset, prepare_folds
+from src.models.data import KEY, load_feature_dataset, prepare_folds, training_rows
 from src.models.network import PointsMLP, predict_array
 
 
@@ -155,11 +155,15 @@ def run_training(settings: dict | None = None, experimental: bool = False) -> di
             "Use --experimental to fit available real history without validation."
         )
     status = "evaluated" if folds else "experimental"
+    # Keep the epoch that is best on the error the loss minimises: MSE targets
+    # the mean (RMSE), Huber leans to the median (MAE).
+    selection = "rmse" if options["loss"] == "mse" else "mae"
     report = {
         "model": "mlp", "training_status": status, "season_id": dataset.manifest["season_id"],
         "target": dataset.target, "trained_gameweeks": weeks, "history_rows": len(dataset.history),
+        "past_season_rows": dataset.past_rows, "training_rows": len(dataset.history) + dataset.past_rows,
         "prediction_gameweek": dataset.manifest["prediction_gameweek"], "options": options,
-        "selection_metric": "validation_mae", "folds": [], "validation_metrics": None,
+        "selection_metric": f"validation_{selection}", "folds": [], "validation_metrics": None,
         "baseline_metrics": None, "baseline_comparison": None, "per_gameweek": [],
         "historical_schedule_assumption": dataset.manifest.get("historical_schedule_assumption"),
         "evaluation_scope": "One-gameweek predictions using past-only inputs; validation selects epochs. No untouched test period evaluated.",
@@ -167,7 +171,8 @@ def run_training(settings: dict | None = None, experimental: bool = False) -> di
     validation_rows = []
     for number, fold in enumerate(folds, start=1):
         result = fit_model(fold.x_train, fold.y_train, options,
-                           validation=(fold.x_validation, fold.y_validation), progress=f"Fold {number}")
+                           validation=(fold.x_validation, fold.y_validation),
+                           selection_metric=selection, progress=f"Fold {number}")
         predicted = predict_array(result.model, fold.x_validation)
         baseline, fallback = baseline_predictions(fold.train, fold.validation, dataset.target,
                                                    dataset.manifest["baseline_feature_column"])
@@ -176,7 +181,7 @@ def run_training(settings: dict | None = None, experimental: bool = False) -> di
         validation_rows.append(rows)
         report["folds"].append({
             "fold": number, "train_gameweeks": fold.train_gameweeks, "validation_gameweeks": fold.validation_gameweeks,
-            "train_rows": len(fold.train), "validation_rows": len(fold.validation),
+            "train_rows": len(fold.train), "past_season_rows": dataset.past_rows, "validation_rows": len(fold.validation),
             "input_columns": fold.processor.output_columns, "excluded_unobserved_columns": fold.processor.excluded_columns,
             "best_epoch": result.best_epoch, "epochs_run": result.epochs_run, "epoch_history": result.history,
             "validation_metrics": regression_metrics(fold.y_validation, predicted),
@@ -203,9 +208,10 @@ def run_training(settings: dict | None = None, experimental: bool = False) -> di
         refit_epochs = options["epochs"]
         print("Experimental fit: real historical rows, fixed epochs, no validation or baseline comparison.", flush=True)
     # The evaluation preprocessors are never reused for the all-history refit.
-    processor = FeaturePreprocessor.fit(dataset.history, dataset.feature_columns)
-    x_train = processor.transform(dataset.history).to_numpy(dtype=np.float32)
-    y_train = dataset.history[dataset.target].to_numpy(dtype=np.float32)
+    everything = training_rows(dataset, dataset.history)
+    processor = FeaturePreprocessor.fit(everything, dataset.feature_columns)
+    x_train = processor.transform(everything).to_numpy(dtype=np.float32)
+    y_train = everything[dataset.target].to_numpy(dtype=np.float32)
     final = fit_model(x_train, y_train, options, epochs=refit_epochs, progress="All-history fit")
     report.update({"refit_epochs": refit_epochs, "input_columns": processor.output_columns,
                    "excluded_unobserved_columns": processor.excluded_columns, "epoch_history": final.history,
@@ -230,7 +236,9 @@ def run_training(settings: dict | None = None, experimental: bool = False) -> di
     save_json(PROJECT_ROOT / paths["latest_model_file"], {"checkpoint": pointer_path, "training_status": status})
     print(f"Saved {status} model: {checkpoint_path}", flush=True)
     if report["validation_metrics"] is not None:
-        print(f"Validation MAE: NN={report['validation_metrics']['mae']:.3f}, baseline={report['baseline_metrics']['mae']:.3f}", flush=True)
+        for metric in ["mae", "rmse"]:
+            print(f"Validation {metric.upper()}: NN={report['validation_metrics'][metric]:.3f}, "
+                  f"baseline={report['baseline_metrics'][metric]:.3f}", flush=True)
     return report
 
 

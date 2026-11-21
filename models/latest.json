@@ -1,4 +1,4 @@
 {
-  "checkpoint": "models/model_gw5_experimental.pt",
-  "training_status": "experimental"
+  "checkpoint": "models/model_gw10.pt",
+  "training_status": "evaluated"
 }

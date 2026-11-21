@@ -1,26 +1,31 @@
 {
-  "status": "complete",
-  "started_at": "2026-10-04T14:47:30.735864+00:00",
+  "status": "failed",
+  "started_at": "2026-11-18T13:27:18.018891+00:00",
   "stages": [
     {
       "name": "Refresh source tables",
       "status": "complete",
-      "duration_seconds": 6.427
+      "duration_seconds": 0.705
     },
     {
       "name": "Build past-only features",
       "status": "complete",
-      "duration_seconds": 3.173
+      "duration_seconds": 2.335
     },
     {
       "name": "Score baseline on available full folds",
       "status": "complete",
-      "duration_seconds": 0.015
+      "duration_seconds": 0.06
+    },
+    {
+      "name": "Train points model",
+      "status": "complete",
+      "duration_seconds": 2.017
     },
     {
       "name": "Generate upcoming forecasts",
       "status": "complete",
-      "duration_seconds": 0.083
+      "duration_seconds": 0.026
     },
     {
       "name": "Archive forecast before deadline",
@@ -28,29 +33,17 @@
       "duration_seconds": 0.022
     },
     {
-      "name": "Apply authenticated team changes",
-      "status": "complete",
-      "duration_seconds": 6.003
-    },
-    {
       "name": "Optimize squad and lineup",
-      "status": "complete",
-      "duration_seconds": 1.213
-    },
-    {
-      "name": "Build dashboard and performance tracker",
-      "status": "complete",
-      "duration_seconds": 0.038
+      "status": "failed",
+      "error": "Manager state season/gameweek differs from the prediction.",
+      "duration_seconds": 0.014
     }
   ],
   "offline": false,
-  "refresh": true,
+  "refresh": false,
   "team_id": 10123827,
-  "allow_experimental": true,
-  "skip_training": true,
-  "team_execution": "applied",
-  "gameweek": 6,
-  "training_status": "experimental",
-  "dashboard": "/Users/arnavjyotshi/fpl-ai/outputs/dashboard/index.html",
-  "finished_at": "2026-10-04T14:47:47.710222+00:00"
+  "allow_experimental": false,
+  "skip_training": false,
+  "error": "Manager state season/gameweek differs from the prediction.",
+  "finished_at": "2026-11-18T13:27:23.197598+00:00"
 }
